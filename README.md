@@ -20,7 +20,7 @@ The same recap and case study with the same words, rebuilt as a narrated show yo
 
 ### Presenting it live (10 minutes)
 
-- [`remix.html`](voice-is-the-os-v2/remix.html): the talk carried by two ElevenLabs voices. Eric was there and tells it; Daniel wasn't, and pushes back. The presenter opens and closes with three takeaways.
+- [`remix.html`](voice-is-the-os-v2/remix.html): the talk carried by two ElevenLabs voices. Eric tells it in the first person; Daniel speaks for the room that wasn't there and pushes back. Facts first in every section: Mati's keynote and live demo, the booths, the merch line and its voice-agent booth, waste on the way to useful, and the 360-degree cost told through one customer's year. Captions throughout, with a circle for each voice that lights up while it speaks. The presenter opens, then closes with three takeaways.
 - [`live.html`](voice-is-the-os-v2/live.html): the same cut with one narrator, stopping at the end of each segment so the presenter can speak.
 - [`presenter.html`](voice-is-the-os-v2/presenter.html): the presenter's screen, with what's playing, talking points, timers and the run of show. Press O in the show to open it, in the same browser.
 - Keys: → or Page Down next, ← back, K pause and resume mid-sentence (a clicker's F5 does the same and won't reload the page), B black screen, End final board, 1–5 appendix tracks, F fullscreen.

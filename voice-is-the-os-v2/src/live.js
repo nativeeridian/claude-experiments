@@ -6,7 +6,8 @@ const LV = {phase: "cover", seg: -1, t0: 0, segT0: 0, ready: [0, 0], miss: 0, ch
 const CLOSE_IDS = ["close-1", "close-2", "close-3", "board"];
 if (LIVE){
   const ALL = BEATS.slice(), byId = {}; ALL.forEach(b => { byId[b.id] = b; });
-  const segs = LV.segs = LIVE_SEGS.filter(s => !s.cuts || s.cuts.indexOf(LIVE) >= 0);
+  const segs = LV.segs = LIVE_SEGS.filter(s => !s.cuts || s.cuts.indexOf(LIVE) >= 0).map(s => Object.assign({}, s, {beats: s.beats ? (Array.isArray(s.beats) ? s.beats : s.beats[LIVE]) : null}));
+  if (RMX) for (const c in RMX.man) RMX.man[c].caps = capMerge(RMX.man[c].caps || []);
   if (RMX) for (const b in RMX.clips) TEXT["rx-" + b] = RMX.clips[b].map(l => l[0].toUpperCase() + ": " + l[1].replace(/\[[^\]]*\]\s*/g, "")).join("  ");
   const out = [Object.assign({}, byId.title, {head: Object.assign({}, byId.title.head), seg: -1, hold: true})];
   segs.forEach((sg, si) => (sg.beats || []).forEach((id, j, bs) => {
@@ -17,7 +18,9 @@ if (LIVE){
       out.push({tr: 13, id, label: id === "board" ? "The full album" : "Takeaway " + id.slice(-1), lines: rx || [], head: {kick: id === "board" ? "SCAN FOR THE FULL ALBUM" : "THREE TAKEAWAYS"}, hold: true, seg: si, end: id === "board"});
       return;
     }
-    const b = byId[id], head = Object.assign({}, b.head);
+    const nw = !byId[id] && LIVE_NEW[id];
+    const b = nw ? {tr: nw.tr, id, label: nw.label, lines: [], head: nw.head} : byId[id];
+    const ho = LIVE_HEAD[LIVE] && LIVE_HEAD[LIVE][id], head = Object.assign({}, ho || b.head);
     if (!head.type && (!head.kick || /^MOVE \d OF \d$|BONUS TRACK/.test(head.kick))) head.kick = sg.name.toUpperCase();
     out.push(Object.assign({}, b, {lines: LIVE === "remix" && rx ? rx : b.lines, head, hold, seg: si}));
   }));
@@ -38,6 +41,18 @@ if (LIVE){
   S.playing = true;
 }
 function liveBuild(){
+  const KP = SCN.LIVE.P;
+  KP.namecard = sheet({zone: "LIVE", cls: "namecard", w: 10.5, h: 2.9, pw: 520, x: -15.5, y: 20.2, z: -4.6, roll: -0.02, inYaw: 0.5,
+    html: "<b>Mati Staniszewski</b><span>Co-founder &amp; CEO, ElevenLabs</span><i>10:00 AM \u00b7 Opening keynote</i>"});
+  KP.democard = sheet({zone: "LIVE", cls: "card flow", w: 12.4, h: 8.2, pw: 620, x: 10.2, y: 21.6, z: -3, yaw: -0.1, roll: 0.012, inYaw: -0.7,
+    html: '<span class="kk">The live demo</span><h5>One real customer relationship, end to end</h5>' +
+      '<div class="fl"><span></span><b>Intake</b><b>Follow-up</b><b>Conversion</b>' +
+      '<span class="r ag">Voice agent</span><i class="ag"></i><i class="ag"></i><i class="ag"></i>' +
+      '<span class="r cu">Real customer</span><i class="cu"></i><i class="cu"></i><i class="cu"></i>' +
+      '<span class="r hu">Mati, the human</span><i class="hu off"></i><i class="hu off"></i><i class="hu"></i></div>' +
+      '<p>Orchestrated live on the ElevenLabs agent platform, including the moment a human stepped in.</p>'});
+  const lb = SCN.LIVE.beats["live-live"]; lb.show = lb.show.concat(["namecard", "democard"]); lb.at = Object.assign({}, lb.at, {namecard: 1.8, democard: 2.6});
+  if (LIVE === "remix") CAM["live-live"] = look(-5, 21.4, -1, -0.12, 0.03, 33, {oy: -0.07, creep: {dist: "-=2"}});
   LIVE_TAKE.forEach((t, k) => {
     LN["k" + (k + 1)] = sheet({zone: "CMP", cls: "card take close", w: 9.4, h: 12, pw: 420, x: 0, y: 8, z: ZC - 2, inYaw: k === 1 ? 0 : k ? -0.7 : 0.7,
       html: '<div class="no" style="--tc:' + t.c + '">' + t.n + '</div><svg viewBox="0 0 200 120" aria-hidden="true">' + t.icon + '</svg><h5>' + t.t + '</h5><p>' + t.s + '</p>'});
@@ -116,14 +131,37 @@ function liveStrip(){
   dots.forEach((d, j) => d.classList.toggle("on", act === 4 || j + 1 === act));
   c.querySelector(".a").textContent = a; c.querySelector(".s").textContent = s;
 }
-// the remix's on-air sign: whoever has the mic lights up
+// captions for every line, and in the remix a circle for each voice that lights up and breathes with it
+function capMerge(caps){ const o = []; caps.forEach(c => { const p = o[o.length - 1]; if (p && p[0] === c[0] && c[2].length < 16 && p[2].length + c[2].length < 78 && !/[.?!]$/.test(p[2])) p[2] += " " + c[2]; else o.push(c.slice()); }); return o; }
+const LCAP = {};
+function capChunks(t){
+  const ws = t.split(/\s+/), out = []; let cur = "";
+  ws.forEach(w => { if (cur && (cur.length + w.length > 60 || (cur.length > 12 && /[.?!]$/.test(cur)) || (cur.length > 36 && /[,;:]$/.test(cur)))){ out.push(cur); cur = ""; } cur = (cur + " " + w).trim(); });
+  if (cur){ if (out.length && cur.length < 16 && out[out.length - 1].length + cur.length < 76) out[out.length - 1] += " " + cur; else out.push(cur); }
+  let n = 0; const tot = out.reduce((a, c) => a + c.length + 1, 0);
+  return out.map(c => { const at = n / tot; n += c.length + 1; return [null, at, c]; });
+}
 function liveFrame(){
-  if (LIVE !== "remix") return;
-  const m = $("#mics"), rx = !!(playing && playing.startsWith("rx-"));
-  let who = null, ui = -1;
-  if (rx && !aud.paused){ const c = RMX.man[playing.slice(3)], t = aud.currentTime; if (c) for (let j = 0; j < c.segs.length; j++){ const sg = c.segs[j]; if (t >= sg[1] && t < sg[2] + 0.05){ who = sg[0]; ui = j; break; } } }
-  if (rx !== LV.micOn){ LV.micOn = rx; m.classList.toggle("on", rx); }
-  if (who !== LV.mic){ LV.mic = who; m.querySelectorAll("b").forEach(x => x.classList.toggle("on", x.dataset.v === who)); }
+  let txt = "", who = null, ui = -1;
+  if (playing && !aud.paused){
+    const t = aud.currentTime;
+    if (playing.startsWith("rx-") && RMX){
+      const c = RMX.man[playing.slice(3)];
+      if (c){
+        for (let j = 0; j < c.segs.length; j++){ const sg = c.segs[j]; if (t >= sg[1] && t < sg[2] + 0.05){ who = sg[0]; ui = j; break; } }
+        for (const cp of c.caps){ if (cp[1] <= t + 0.08) txt = cp[2]; else break; }
+        const last = c.segs[c.segs.length - 1]; if (last && t > last[2] + 0.6) txt = "";
+      }
+    } else if (TEXT[playing]){
+      const ch = LCAP[playing] || (LCAP[playing] = capChunks(TEXT[playing])), dur = isFinite(aud.duration) && aud.duration > 0 ? aud.duration : secOf(playing), f = t / dur;
+      for (const cp of ch){ if (cp[1] <= f + 0.01) txt = cp[2]; else break; }
+    }
+  }
+  if (txt !== LV.cc){ LV.cc = txt; const p = $("#ccl"); p.textContent = txt; $("#duo").classList.toggle("talk", !!txt); }
+  if (LIVE === "remix"){
+    if (who !== LV.mic){ LV.mic = who; $$("#duo .spk").forEach(x => x.classList.toggle("on", x.dataset.v === who)); $("#duo").dataset.who = who || ""; }
+    if (who) $("#duo .spk.on").style.setProperty("--lv", Math.min(1, VX.e * 1.4).toFixed(3));
+  }
   if (ui !== LV.utt){ LV.utt = ui; liveSend(); }
 }
 // everything the talk needs is fetched up front, so the venue's Wi-Fi can drop once it says READY
@@ -157,7 +195,8 @@ function liveInit(){
   if (!LV.chan) return;
   const lines = {}; BEATS.forEach(b => b.lines.forEach(id => { lines[id] = TEXT[id]; }));
   LV.chan.postMessage({t: "init", cut: LIVE, acts: LIVE_ACTS, apx: LIVE_APPENDIX.map(a => a.name), take: LIVE_TAKE.map(t => t.t),
-    segs: LV.segs.map(s => ({key: s.key, name: s.name, act: s.act, who: s.who, target: s.target[LIVE], notes: s.notes ? (s.notes[LIVE] || s.notes) : null, beats: s.beats || null})),
+    segs: LV.segs.map(s => { let n = s.notes ? (s.notes[LIVE] || s.notes) : null; if (n && n["board-remix"]){ n = Object.assign({}, n); if (LIVE === "remix") n.board = n["board-remix"]; delete n["board-remix"]; }
+      return {key: s.key, name: s.name, act: s.act, who: s.who, target: s.target[LIVE], notes: n, beats: s.beats || null}; }),
     beats: BEATS.map(b => ({id: b.id, seg: b.seg, apx: b.apx == null ? -1 : b.apx, lines: b.lines, hold: !!b.hold, label: b.label})),
     lines, rmx: RMX ? RMX.clips : null, man: RMX ? RMX.man : null});
 }

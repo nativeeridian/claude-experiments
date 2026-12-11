@@ -308,6 +308,78 @@ body.remix #mics{display:flex}
 #mics b.on[data-v=eric]{background:#ffbd2e;border-color:#ffbd2e}
 #mics b.on[data-v=daniel]{background:#2cc6e4;border-color:#2cc6e4}
 @media (max-width:700px){#chap{font-size:10px;letter-spacing:.12em}#chap .s{display:none}#mics{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}}
+/* live captions, and the remix's two voices: a circle each, lit and breathing while that voice speaks */
+body.live #chead{bottom:calc(env(safe-area-inset-bottom,0px) + 19vh)}
+body.live #chead .sub{display:none}
+#duo{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 5.5vh);z-index:4;display:none;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(14px,2.2vw,36px);padding:0 max(22px,4vw);pointer-events:none}
+body.live #duo{display:grid}
+body.live:not(.remix) #duo .spk{visibility:hidden}
+#duo .cc{text-align:center;min-height:3.2em;display:flex;align-items:center;justify-content:center}
+#duo .cc p{margin:0;max-width:1180px;font:500 clamp(17px,1.8vw,34px)/1.42 var(--body);color:#fff;background:rgba(11,13,28,.8);padding:.18em .6em;border-radius:5px;opacity:0;transition:opacity .18s;text-wrap:balance}
+#duo.talk .cc p{opacity:1}
+#duo[data-who=eric] .cc p{box-shadow:inset 5px 0 0 #ffbd2e}
+#duo[data-who=daniel] .cc p{box-shadow:inset -5px 0 0 #2cc6e4}
+#duo .spk{--lv:0;position:relative;width:clamp(54px,7vh,92px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#11142c;border:2.5px solid rgba(215,220,251,.3);color:#aeb4dc;font:600 clamp(20px,2.8vh,36px)/1 var(--display);transition:background .15s,color .15s,border-color .15s,transform .25s,box-shadow .15s}
+#duo .spk span{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font:700 11px/1 var(--body);letter-spacing:.22em;color:#aeb4dc}
+#duo .spk i{position:absolute;inset:-8px;border-radius:50%;border:2px solid transparent;opacity:0;transform:scale(calc(1 + var(--lv) * .4));transition:opacity .2s}
+#duo .spk.on{transform:scale(1.1);color:#0b0d1c}
+#duo .spk.on i{opacity:calc(.3 + var(--lv) * .7)}
+#duo .spk.on span{color:#f4f0e6}
+#duo .spk.eric.on{background:#ffbd2e;border-color:#ffbd2e;box-shadow:0 0 calc(16px + var(--lv) * 44px) rgba(255,189,46,.6),-3px -1px 0 rgba(44,198,228,.85),3px 1px 0 rgba(255,84,92,.85)}
+#duo .spk.eric.on i{border-color:#ffbd2e}
+#duo .spk.daniel.on{background:#2cc6e4;border-color:#2cc6e4;box-shadow:0 0 calc(16px + var(--lv) * 44px) rgba(44,198,228,.6),-3px -1px 0 rgba(255,189,46,.85),3px 1px 0 rgba(255,84,92,.85)}
+#duo .spk.daniel.on i{border-color:#2cc6e4}
+@media (max-width:700px){#duo{padding:0 14px;gap:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 3vh)}#duo .cc p{font-size:15px}body.live #chead{bottom:calc(env(safe-area-inset-bottom,0px) + 22vh)}}
+/* the keynote's name card and the demo's flow */
+.sh.namecard{background:#0b0d1c;color:#f4f0e6;border:2.5px solid #ffbd2e;display:flex;flex-direction:column;justify-content:center;padding:12px 22px;box-shadow:calc(var(--pl) * -1) calc(var(--pl) * -.4) 0 rgba(44,198,228,.85),var(--pl) calc(var(--pl) * .4) 0 rgba(255,84,92,.85)}
+.sh.namecard b{font:600 30px/1.1 var(--display);letter-spacing:-.02em}
+.sh.namecard span{margin-top:6px;font:600 18px/1.2 var(--body);color:#d7dcfb}
+.sh.namecard i{margin-top:6px;font:400 19px/1 var(--lcdf);font-style:normal;color:#ffbd2e;letter-spacing:.05em}
+.sh.card.flow{padding:22px 26px}
+.sh.card.flow h5{font-size:27px;margin-top:12px}
+.sh.flow .fl{display:grid;grid-template-columns:170px repeat(3,minmax(0,1fr));gap:12px 14px;align-items:center;margin-top:18px}
+.sh.flow .fl>b{font:700 13px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;text-align:center;border-bottom:2px solid #0b0d1c;padding-bottom:7px}
+.sh.flow .fl .r{font:600 17px/1.2 var(--body)}
+.sh.flow .fl i{height:22px;border-radius:11px;border:2px solid #0b0d1c}
+.sh.flow .fl i.ag{background:#2cc6e4}.sh.flow .fl i.cu{background:#d7dcfb}.sh.flow .fl i.hu{background:#ffbd2e}
+.sh.flow .fl i.hu.off{background:transparent;border-style:dashed;opacity:.45}
+.sh.flow p{margin:16px 0 0;font:500 17px/1.4 var(--body);color:#3a3550}
+/* the merch booths: a sign, and a touchscreen that keeps pace with the story */
+.sh.merchsign{background:#ffbd2e;border:3px solid #0b0d1c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:calc(var(--pl) * -1) calc(var(--pl) * -.4) 0 rgba(44,198,228,.85),var(--pl) calc(var(--pl) * .4) 0 rgba(255,84,92,.85)}
+.sh.merchsign b{font:600 56px/1 var(--display);letter-spacing:-.03em;text-transform:uppercase;color:#0b0d1c}
+.sh.merchsign span{font:700 15px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#0b0d1c}
+.sh.mscreen{background:#0e1430;border:3px solid #0b0d1c;border-radius:12px;color:#f4f0e6;overflow:hidden;box-shadow:0 0 34px rgba(44,198,228,.4)}
+.sh.mscreen .q{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:22px 28px;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .35s}
+.sh.mscreen .q.on{opacity:1;transform:none}
+.sh.mscreen .q span{font:700 15px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:#2cc6e4}
+.sh.mscreen .q b{margin-top:12px;font:600 33px/1.15 var(--display);letter-spacing:-.02em}
+.sh.mscreen .q4 b{color:#ffbd2e}
+/* one customer's year */
+.sh.card.yearstrip{padding:22px 28px;display:flex;flex-direction:column}
+.sh.yearstrip .cal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin-top:16px;flex:1}
+.sh.yearstrip .m{border-top:3px solid #0b0d1c;padding:8px 4px 0;display:flex;flex-direction:column;align-items:center;gap:8px;transition:background .5s}
+.sh.yearstrip .m>b{font:700 14px/1 var(--body);letter-spacing:.14em;text-transform:uppercase}
+.sh.yearstrip .ch{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:6px;width:100%}
+.sh.yearstrip i.ag{display:block;width:74px;height:30px;border-radius:7px;background:#2cc6e4;border:2px solid #0b0d1c;opacity:0;transform:scale(.4);transition:opacity .3s var(--d,0s),transform .45s cubic-bezier(.3,1.6,.5,1) var(--d,0s)}
+.sh.yearstrip i.ag.surge{width:22px;height:14px;border-radius:4px}
+.sh.yearstrip.s1 i.ag:not(.surge){opacity:1;transform:none}
+.sh.yearstrip i.hu{display:block;width:46px;height:46px;border-radius:50%;background:#ffbd2e;border:2.5px solid #0b0d1c;opacity:0;transform:scale(.3);transition:opacity .3s,transform .5s cubic-bezier(.3,1.7,.5,1)}
+.sh.yearstrip .m em{font:700 11px/1.15 var(--body);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#c2341d;text-align:center;opacity:0;transition:opacity .4s .3s}
+.sh.yearstrip.s2 .m.bad{background:rgba(255,103,72,.18);border-top-color:#ff6748}
+.sh.yearstrip.s2 .m.bad i.hu{opacity:1;transform:none;box-shadow:0 0 0 6px rgba(255,103,72,.35)}
+.sh.yearstrip.s2 .m.bad em{opacity:1}
+.sh.yearstrip.s2 .m:not(.bad) i.ag{opacity:.4}
+.sh.yearstrip.s3 i.ag.surge{opacity:1;transform:none}
+.sh.yearstrip .leg{display:flex;gap:26px;margin-top:10px;font:600 15px/1 var(--body);color:#3a3550}
+.sh.yearstrip .leg i{display:inline-block;vertical-align:middle;margin-right:8px;opacity:1;transform:none}
+.sh.yearstrip .leg i.ag{width:30px;height:16px}.sh.yearstrip .leg i.hu{width:18px;height:18px}
+.sh.yearstrip.s2 .leg .lh{color:#0b0d1c}
+.sh.yearstrip .crew{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:12px;border-top:1.5px dashed rgba(11,13,28,.3);font:600 15px/1 var(--body);color:#3a3550}
+.sh.yearstrip .crew svg{width:20px;height:28px;fill:#0b0d1c}
+.sh.yearstrip .bl{flex:1;height:24px;border:2px solid #0b0d1c;position:relative;overflow:hidden;margin-left:10px}
+.sh.yearstrip .bl em{position:absolute;inset:0 auto 0 0;width:0;background:#ff6748;transition:width 2.6s ease .8s}
+.sh.yearstrip.s3 .bl em{width:86%}
+.sh.yearstrip .bl b{position:relative;font:700 12px/20px var(--body);letter-spacing:.16em;text-transform:uppercase;padding-left:8px}
 .sh.card.prob{border-top:22px solid #2cc6e4}
 .sh.card.prob.ctl{border-top-color:#ff6748}
 .sh.card.prob h5{font-size:40px;margin-top:16px}
@@ -369,7 +441,7 @@ body.remix #mics{display:flex}
   </div>
   <div id="bal" aria-live="polite"><p id="balt"></p><svg viewBox="0 0 66 56" aria-hidden="true"><path d="M28 0 L3 53 L60 0" fill="#f4f0e6" stroke="#0b0d1c" stroke-width="2.6" stroke-linejoin="round"/><path d="M26 -3 L62 -3" stroke="#f4f0e6" stroke-width="5"/></svg></div>
   <div id="chap" aria-hidden="true"><i></i><i></i><i></i><span class="a"></span><b class="s"></b></div>
-  <div id="mics" aria-hidden="true"><span>ON MIC</span><b data-v="eric">ERIC</b><b data-v="daniel">DANIEL</b></div>
+  <div id="duo" aria-live="off"><div class="spk eric" data-v="eric" aria-hidden="true"><i></i>E<span>ERIC</span></div><div class="cc"><p id="ccl"></p></div><div class="spk daniel" data-v="daniel" aria-hidden="true"><i></i>D<span>DANIEL</span></div></div>
   <div id="lcd" aria-hidden="true"><div><span>YEAR</span><b id="lyr">2026</b></div><div><span>IN LINE</span><b id="lcl">0:00:00</b></div></div>
   <div id="cap" aria-live="polite"></div>
   <div class="sheet" id="notes" hidden><h3>Speaker notes</h3><div id="notesb"></div></div>

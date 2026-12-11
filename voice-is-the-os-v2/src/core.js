@@ -96,7 +96,7 @@ const trBeats = t => BEATS.map((b, i) => i).filter(i => BEATS[i].tr === t);
 const lineSecs = b => b.lines.reduce((a, id) => a + secOf(id), 0);
 const trackSecs = t => trBeats(t == null ? BEATS[cur].tr : t).reduce((a, i) => a + lineSecs(BEATS[i]), 0);
 function elapsed(){ let e = 0; for (const i of trBeats(BEATS[cur].tr)){ if (i >= cur) break; e += lineSecs(BEATS[i]); } return e + beatProgress() * lineSecs(BEATS[cur]); }
-function cap(id){ const c = $("#cap"); if (id && S.captions && !MACH[id]){ c.textContent = TEXT[id]; c.classList.add("on"); } else c.classList.remove("on"); }
+function cap(id){ if (LIVE){ $("#cap").classList.remove("on"); return; } const c = $("#cap"); if (id && S.captions && !MACH[id]){ c.textContent = TEXT[id]; c.classList.add("on"); } else c.classList.remove("on"); }
 let quoteW = null;
 // the quote lights word by word as the narrator reaches it; pauses at punctuation are counted in
 function wordTimes(txt, words, tot){

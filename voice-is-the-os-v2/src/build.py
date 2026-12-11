@@ -22,7 +22,7 @@ read = lambda *p: open(os.path.join(here, *p), encoding='utf-8').read()
 
 text = json.dumps(json.load(open(os.path.join(here, 'text.json'))), ensure_ascii=False)
 FILES = ['story.js', 'core.js', 'render.js', 'world.js', 'wormhole.js', 'kit.js', 'side0.js', 'sideA.js', 'sideB.js', 'sideC.js', 'beats.js', 'audio.js', 'boot.js']
-LIVE_FILES = FILES[:11] + ['live-data.js', 'live.js'] + FILES[11:]
+LIVE_FILES = FILES[:10] + ['live-scenes.js'] + FILES[10:11] + ['live-data.js', 'live.js'] + FILES[11:]
 
 DESC = 'A recap and marketing case study of the ElevenLabs Summit in New York (11.11.2026), read through a financial-services lens. Part album, part field notes.'
 ALT = 'Voice is the OS. A recap of the ElevenLabs Summit, New York, November 11, 2026, over printed ribbons and a setting sun.'
@@ -80,7 +80,7 @@ def show(out, title, files, live=None):
         js = js.replace('/*LIVE*/false', json.dumps(live), 1).replace('/*QR*/""', json.dumps(read('qr.svg').strip()), 1)
         if live == 'remix':
             man = json.load(open(os.path.join(root, 'audio', 'remix', 'manifest.json')))
-            rmx = {'clips': json.load(open(os.path.join(here, 'remix-script.json')))['clips'], 'man': {k: {'sec': v['sec'], 'segs': v['segs']} for k, v in man.items()}}
+            rmx = {'clips': json.load(open(os.path.join(here, 'remix-script.json')))['clips'], 'man': {k: {'sec': v['sec'], 'segs': v['segs'], 'caps': v.get('caps', [])} for k, v in man.items()}}
             js = js.replace('/*RMX*/null', json.dumps(rmx, ensure_ascii=False, separators=(',', ':')), 1)
     js += 'boot();\n'
     src = read('head.html')
