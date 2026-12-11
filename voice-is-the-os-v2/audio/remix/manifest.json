@@ -1,0 +1,1225 @@
+{
+ "badge": {
+  "hash": "4c74e64ffdc1",
+  "sec": 8.99,
+  "segs": [
+   [
+    "eric",
+    0.0,
+    5.2
+   ],
+   [
+    "daniel",
+    5.2,
+    6.88
+   ],
+   [
+    "eric",
+    6.88,
+    9.04
+   ]
+  ],
+  "caps": [
+   [
+    "eric",
+    0.24,
+    "Voice is the OS. A recap of the ElevenLabs Summit in New"
+   ],
+   [
+    "eric",
+    4.72,
+    "York."
+   ],
+   [
+    "daniel",
+    5.28,
+    "Which I didn't go to."
+   ],
+   [
+    "eric",
+    7.64,
+    "Which is why I'm here."
+   ]
+  ]
+ },
+ "case": {
+  "hash": "36d72f4e8545",
+  "sec": 30.2,
+  "segs": [
+   [
+    "eric",
+    0.0,
+    20.6
+   ],
+   [
+    "daniel",
+    20.6,
+    29.4
+   ],
+   [
+    "eric",
+    29.4,
+    30.24
+   ]
+  ],
+  "caps": [
+   [
+    "eric",
+    0.0,
+    "November eleventh, Lincoln Center."
+   ],
+   [
+    "eric",
+    2.72,
+    "Two thousand people in a concert hall, live demos, partner"
+   ],
+   [
+    "eric",
+    6.48,
+    "booths, and thirteen launches and upgrades."
+   ],
+   [
+    "eric",
+    9.52,
+    "I watched two things at once."
+   ],
+   [
+    "eric",
+    11.52,
+    "A company pitching voice as the operating layer for"
+   ],
+   [
+    "eric",
+    14.24,
+    "software: you talk, it listens, and then it acts."
+   ],
+   [
+    "eric",
+    18.16,
+    "And a masterclass in how to launch it."
+   ],
+   [
+    "daniel",
+    21.12,
+    "Most of this room wasn't there."
+   ],
+   [
+    "daniel",
+    23.12,
+    "So tell us what actually happened, and what it means if"
+   ],
+   [
+    "daniel",
+    26.08,
+    "you work somewhere a regulator reads the transcripts."
+   ],
+   [
+    "eric",
+    29.92,
+    "Deal."
+   ]
+  ]
+ },
+ "venue": {
+  "hash": "32d00a24aa84",
+  "sec": 12.59,
+  "segs": [
+   [
+    "eric",
+    0.0,
+    10.48
+   ],
+   [
+    "daniel",
+    10.48,
+    12.64
+   ]
+  ],
+  "caps": [
+   [
+    "eric",
+    0.0,
+    "First, the venue. ElevenLabs didn't rent a convention"
+   ],
+   [
+    "eric",
+    3.84,
+    "center or a hotel ballroom."
+   ],
+   [
+    "eric",
+    6.12,
+    "They held it in David Geffen Hall, the home of the New"
+   ],
+   [
+    "eric",
+    9.4,
+    "York Philharmonic."
+   ],
+   [
+    "daniel",
+    11.28,
+    "Bit much, isn't it?"
+   ]
+  ]
+ },
+ "quote": {
+  "hash": "fd2ecb11e577",
+  "sec": 17.4,
+  "segs": [
+   [
+    "eric",
+    0.0,
+    5.44
+   ],
+   [
+    "daniel",
+    5.44,
+    9.84
+   ],
+   [
+    "eric",
+    9.84,
+    15.04
+   ],
+   [
+    "daniel",
+    15.04,
+    17.44
+   ]
+  ],
+  "caps": [
+   [
+    "eric",
+    0.0,
+    "Think about it. If your whole bet is voices so lifelike"
+   ],
+   [
+    "eric",
+    3.76,
+    "you forget they're synthetic..."
+   ],
+   [
+    "daniel",
+    5.6,
+    "...you put that bet in a building engineered for sound."
+   ],
+   [
+    "eric",
+    9.84,
+    "You don't tell people your voices sound real."
+   ],
+   [
+    "eric",
+    12.56,
+    "You book the room where sound gets judged."
+   ],
+   [
+    "daniel",
+    15.84,
+    "Okay. That's good."
+   ]
+  ]
+ },
+ "live-live": {
+  "hash": "873d7d0c37c6",
+  "sec": 28.03,
+  "segs": [
+   [
+    "eric",
+    0.0,
+    13.44
+   ],
+   [
+    "daniel",
+    13.44,
+    15.44
+   ],
+   [
+    "eric",
+    15.44,
+    28.08
+   ]
+  ],
+  "caps": [
+   [
+    "eric",
+    0.0,
+    "Then the opening keynote, at ten."
+   ],
+   [
+    "eric",
+    2.52,
+    "Mati Staniszewski, ElevenLabs' co-founder and CEO."
+   ],
+   [
+    "eric",
+    6.64,
+    "He walked through a real customer relationship on the"
+   ],
+   [
+    "eric",
+    9.08,
+    "ElevenLabs agent platform, from intake, to follow-up, to"
+   ],
+   [
+    "eric",
+    13.08,
+    "conversion."
+   ],
+   [
+    "daniel",
+    13.76,
+    "With an actual agent?"
+   ],
+   [
+    "eric",
+    15.44,
+    "A voice agent orchestrating it in real time, between him,"
+   ],
+   [
+    "eric",
+    19.0,
+    "a real customer, and the exact moment a human stepped in."
+   ],
+   [
+    "eric",
+    22.76,
+    "And he told it in outcomes, not architecture."
+   ],
+   [
+    "eric",
+    25.84,
+    "Something a CFO could repeat on Monday."
+   ]
+  ]
+ },
+ "live-proof": {
+  "hash": "aa11326209ec",
+  "sec": 24.76,
+  "segs": [
+   [
+    "daniel",
+    0.0,
+    6.32
+   ],
+   [
+    "eric",
+    6.32,
+    15.76
+   ],
+   [
+    "daniel",
+    15.76,
+    20.56
+   ],
+   [
+    "eric",
+    20.56,
+    24.8
+   ]
+  ],
+  "caps": [
+   [
+    "daniel",
+    0.32,
+    "Live? Anyone who's run an AI demo knows it can go off the"
+   ],
+   [
+    "daniel",
+    4.72,
+    "rails in front of the room."
+   ],
+   [
+    "eric",
+    6.32,
+    "No sizzle reel, no recording."
+   ],
+   [
+    "eric",
+    8.72,
+    "It was flawless. Live is the only demo that proves"
+   ],
+   [
+    "eric",
+    12.4,
+    "reliability. A recording only proves editing."
+   ],
+   [
+    "daniel",
+    15.92,
+    "One flawless demo proves it worked once."
+   ],
+   [
+    "daniel",
+    18.96,
+    "On their stage."
+   ],
+   [
+    "eric",
+    21.25,
+    "Fair. So outside the hall, they let you try it yourself."
+   ]
+  ]
+ },
+ "booths-try": {
+  "hash": "afdd5cba5dab",
+  "sec": 10.61,
+  "segs": [
+   [
+    "eric",
+    0.0,
+    5.04
+   ],
+   [
+    "daniel",
+    5.04,
+    6.88
+   ],
+   [
+    "eric",
+    6.88,
+    10.64
+   ]
+  ],
+  "caps": [
+   [
+    "eric",
+    0.0,
+    "Partners set up booths with their own agents running live,"
+   ],
+   [
+    "eric",
+    3.36,
+    "and you could walk up and talk to them."
+   ],
+   [
+    "daniel",
+    5.63,
+    "Ask it anything?"
+   ],
+   [
+    "eric",
+    6.88,
+    "Anything in its scope. That turned out to be the"
+   ],
+   [
+    "eric",
+    9.6,
+    "interesting part."
+   ]
+  ]
+ },
+ "booths-banco": {
+  "hash": "88c99dcd8836",
+  "sec": 25.0,
+  "segs": [
+   [
+    "eric",
+    0.0,
+    12.88
+   ],
+   [
+    "daniel",
+    12.88,
+    13.76
+   ],
+   [
+    "eric",
+    13.76,
+    16.32
+   ],
+   [
+    "daniel",
+    16.32,
+    25.04
+   ]
+  ],
+  "caps": [
+   [
+    "eric",
+    0.0,
+    "I tried Bancolombia's customer support agent."
+   ],
+   [
+    "eric",
+    2.8,
+    "Headphones on, hold a button, ask about the bank."
+   ],
+   [
+    "eric",
+    6.16,
+    "It was impressive, and honest about where it is."
+   ],
+   [
+    "eric",
+    9.52,
+    "One of the suggested questions was:"
+   ],
+   [
+    "eric",
+    11.68,
+    "how can I send money?"
+   ],
+   [
+    "daniel",
+    13.04,
+    "And?"
+   ],
+   [
+    "eric",
+    13.76,
+    "It told me how. It didn't do it for me."
+   ],
+   [
+    "daniel",
+    16.59,
+    "Good. That's the hard part."
+   ],
+   [
+    "daniel",
+    18.72,
+    "An agent that answers is a content problem."
+   ],
+   [
+    "daniel",
+    21.95,
+    "An agent that acts is a controls problem."
+   ]
+  ]
+ },
+ "booths-proof": {
+  "hash": "e70d972092f9",
+  "sec": 4.75,
+  "segs": [
+   [
+    "eric",
+    0.0,
+    2.32
+   ],
+   [
+    "daniel",
+    2.32,
+    4.8
+   ]
+  ],
+  "caps": [
+   [
+    "eric",
+    0.0,
+    "A keynote creates belief."
+   ],
+   [
+    "daniel",
+    2.4,
+    "A booth creates proof."
+   ]
+  ]
+ },
+ "play-ahead": {
+  "hash": "695d141ed27b",
+  "sec": 12.12,
+  "segs": [
+   [
+    "daniel",
+    0.0,
+    4.56
+   ],
+   [
+    "eric",
+    4.56,
+    12.16
+   ]
+  ],
+  "caps": [
+   [
+    "daniel",
+    0.24,
+    "Though much of what they announced is still preview, or"
+   ],
+   [
+    "daniel",
+    3.76,
+    "roadmap."
+   ],
+   [
+    "eric",
+    5.24,
+    "True. The story runs ahead of the product."
+   ],
+   [
+    "eric",
+    8.32,
+    "Great marketing buys attention."
+   ],
+   [
+    "eric",
+    10.32,
+    "Now they have to ship into it."
+   ]
+  ]
+ },
+ "portal": {
+  "hash": "8420732ae86b",
+  "sec": 17.95,
+  "segs": [
+   [
+    "eric",
+    0.0,
+    7.04
+   ],
+   [
+    "daniel",
+    7.04,
+    10.12
+   ],
+   [
+    "eric",
+    10.12,
+    18.0
+   ]
+  ],
+  "caps": [
+   [
+    "eric",
+    0.0,
+    "Then, between sessions, we went to get some free merch."
+   ],
+   [
+    "eric",
+    3.52,
+    "The line wrapped around the entire floor of David Geffen"
+   ],
+   [
+    "eric",
+    6.56,
+    "Hall."
+   ],
+   [
+    "daniel",
+    7.33,
+    "It's not a big floor. How long could that take?"
+   ],
+   [
+    "eric",
+    10.76,
+    "It felt like a century. We couldn't work out why."
+   ],
+   [
+    "eric",
+    14.56,
+    "So we went through it, one talking machine at a time."
+   ]
+  ]
+ },
+ "ramp-ai": {
+  "hash": "11e94a277885",
+  "sec": 13.32,
+  "segs": [
+   [
+    "eric",
+    0.0,
+    12.0
+   ],
+   [
+    "daniel",
+    12.0,
+    13.36
+   ]
+  ],
+  "caps": [
+   [
+    "eric",
+    0.0,
+    "The day closed at four-thirty with Ramp's CEO, Eric"
+   ],
+   [
+    "eric",
+    3.4,
+    "Glyman, in conversation with Mati."
+   ],
+   [
+    "eric",
+    6.0,
+    "Not a product tour. Something harder:"
+   ],
+   [
+    "eric",
+    8.72,
+    "how a company actually captures the potential of AI."
+   ],
+   [
+    "daniel",
+    12.4,
+    "Go on."
+   ]
+  ]
+ },
+ "ramp-waste": {
+  "hash": "1626207281d6",
+  "sec": 12.83,
+  "segs": [
+   [
+    "eric",
+    0.0,
+    9.28
+   ],
+   [
+    "daniel",
+    9.28,
+    12.88
+   ]
+  ],
+  "caps": [
+   [
+    "eric",
+    0.0,
+    "His idea: you have to waste some AI to get to useful AI."
+   ],
+   [
+    "eric",
+    4.96,
+    "People need room to try the tools, burn some cycles, and"
+   ],
+   [
+    "eric",
+    8.24,
+    "learn what works."
+   ],
+   [
+    "daniel",
+    9.52,
+    "In a bank? Say that to a risk committee."
+   ]
+  ]
+ },
+ "ramp-sandbox": {
+  "hash": "6a72bb0144a4",
+  "sec": 16.35,
+  "segs": [
+   [
+    "eric",
+    0.0,
+    10.64
+   ],
+   [
+    "daniel",
+    10.64,
+    14.48
+   ],
+   [
+    "eric",
+    14.48,
+    16.4
+   ]
+  ],
+  "caps": [
+   [
+    "eric",
+    0.24,
+    "I would. A sanctioned sandbox where people can experiment"
+   ],
+   [
+    "eric",
+    3.76,
+    "safely is how you get to useful."
+   ],
+   [
+    "eric",
+    6.52,
+    "And it's far cheaper than the shadow AI that fills the gap"
+   ],
+   [
+    "eric",
+    9.56,
+    "when there isn't one."
+   ],
+   [
+    "daniel",
+    10.72,
+    "Fine. But the waste has to end in purpose."
+   ],
+   [
+    "eric",
+    14.48,
+    "That was exactly his point."
+   ]
+  ]
+ },
+ "cost-hidden": {
+  "hash": "16486ed86462",
+  "sec": 16.51,
+  "segs": [
+   [
+    "eric",
+    0.0,
+    15.04
+   ],
+   [
+    "daniel",
+    15.04,
+    16.56
+   ]
+  ],
+  "caps": [
+   [
+    "eric",
+    0.0,
+    "The session I've thought about most was the scaling panel:"
+   ],
+   [
+    "eric",
+    3.32,
+    "AWS, McKinsey and ElevenLabs."
+   ],
+   [
+    "eric",
+    6.4,
+    "Matt Yanchyshyn from AWS named the cost almost nobody"
+   ],
+   [
+    "eric",
+    10.44,
+    "talks about. He called it the 360-degree cost of AI."
+   ],
+   [
+    "daniel",
+    15.36,
+    "Meaning what?"
+   ]
+  ]
+ },
+ "board": {
+  "hash": "d462dd007c19",
+  "sec": 19.88,
+  "segs": [
+   [
+    "daniel",
+    0.0,
+    5.04
+   ],
+   [
+    "eric",
+    5.04,
+    9.94
+   ],
+   [
+    "daniel",
+    9.94,
+    14.0
+   ],
+   [
+    "eric",
+    14.0,
+    16.32
+   ],
+   [
+    "daniel",
+    16.32,
+    19.92
+   ]
+  ],
+  "caps": [
+   [
+    "daniel",
+    0.08,
+    "Before we go, one disclosure, since voice agents owe you"
+   ],
+   [
+    "daniel",
+    4.4,
+    "one..."
+   ],
+   [
+    "eric",
+    5.88,
+    "We're both ElevenLabs voices."
+   ],
+   [
+    "eric",
+    8.16,
+    "Neither of us stood in that line."
+   ],
+   [
+    "daniel",
+    10.0,
+    "Which is why, when the booth asked for the best voice"
+   ],
+   [
+    "daniel",
+    12.88,
+    "model out there..."
+   ],
+   [
+    "eric",
+    14.0,
+    "...we were never going to say anything else."
+   ],
+   [
+    "daniel",
+    16.45,
+    "The one who actually stood in that line is right there."
+   ]
+  ]
+ },
+ "merch": {
+  "hash": "aac14600b4d0",
+  "sec": 31.09,
+  "segs": [
+   [
+    "eric",
+    0.0,
+    8.32
+   ],
+   [
+    "daniel",
+    8.32,
+    9.68
+   ],
+   [
+    "eric",
+    9.68,
+    16.08
+   ],
+   [
+    "daniel",
+    16.08,
+    18.0
+   ],
+   [
+    "eric",
+    18.0,
+    27.92
+   ],
+   [
+    "daniel",
+    27.92,
+    29.92
+   ],
+   [
+    "eric",
+    29.92,
+    31.12
+   ]
+  ],
+  "caps": [
+   [
+    "eric",
+    0.0,
+    "And there it was. Three booths, each with a touchscreen, a"
+   ],
+   [
+    "eric",
+    4.08,
+    "pair of headphones, and an ElevenLabs voice agent taking"
+   ],
+   [
+    "eric",
+    7.52,
+    "merch orders."
+   ],
+   [
+    "daniel",
+    8.72,
+    "Easy enough."
+   ],
+   [
+    "eric",
+    9.68,
+    "Before it handed anything over, it asked three spoken"
+   ],
+   [
+    "eric",
+    12.72,
+    "questions. First: what is ASR?"
+   ],
+   [
+    "daniel",
+    16.48,
+    "For free merch?"
+   ],
+   [
+    "eric",
+    18.0,
+    "As far as I heard, nobody on stage said ASR all day."
+   ],
+   [
+    "eric",
+    22.48,
+    "The second was about voice agents."
+   ],
+   [
+    "eric",
+    24.72,
+    "And the third: what is the best voice model out there?"
+   ],
+   [
+    "daniel",
+    28.8,
+    "Let me guess."
+   ],
+   [
+    "eric",
+    29.92,
+    "ElevenLabs."
+   ]
+  ]
+ },
+ "merch-line": {
+  "hash": "3c0568d45ffb",
+  "sec": 14.99,
+  "segs": [
+   [
+    "daniel",
+    0.0,
+    6.16
+   ],
+   [
+    "eric",
+    6.16,
+    7.6
+   ],
+   [
+    "daniel",
+    7.6,
+    9.92
+   ],
+   [
+    "eric",
+    9.92,
+    11.6
+   ],
+   [
+    "daniel",
+    11.6,
+    14.0
+   ],
+   [
+    "eric",
+    14.0,
+    15.04
+   ]
+  ],
+  "caps": [
+   [
+    "daniel",
+    0.16,
+    "So, three questions, plus the retries, times every person"
+   ],
+   [
+    "daniel",
+    4.84,
+    "in that line..."
+   ],
+   [
+    "eric",
+    6.16,
+    "Well over an hour."
+   ],
+   [
+    "daniel",
+    7.6,
+    "The thing built to remove friction..."
+   ],
+   [
+    "eric",
+    10.56,
+    "...was the bottleneck."
+   ],
+   [
+    "daniel",
+    12.08,
+    "Friction doesn't disappear."
+   ],
+   [
+    "eric",
+    14.0,
+    "It moves."
+   ]
+  ]
+ },
+ "year-routine": {
+  "hash": "6b225ce92c90",
+  "sec": 11.15,
+  "segs": [
+   [
+    "eric",
+    0.0,
+    9.6
+   ],
+   [
+    "daniel",
+    9.6,
+    11.2
+   ]
+  ],
+  "caps": [
+   [
+    "eric",
+    0.0,
+    "Picture one customer's year."
+   ],
+   [
+    "eric",
+    2.08,
+    "The agent handles every easy moment."
+   ],
+   [
+    "eric",
+    4.56,
+    "A balance, a card question, a fee."
+   ],
+   [
+    "eric",
+    7.36,
+    "Fast, cheap, no waiting."
+   ],
+   [
+    "daniel",
+    9.76,
+    "Sounds like the plan."
+   ]
+  ]
+ },
+ "year-crisis": {
+  "hash": "1117b8e97f41",
+  "sec": 24.84,
+  "segs": [
+   [
+    "eric",
+    0.0,
+    10.2
+   ],
+   [
+    "daniel",
+    10.2,
+    14.64
+   ],
+   [
+    "eric",
+    14.64,
+    20.96
+   ],
+   [
+    "daniel",
+    20.96,
+    24.88
+   ]
+  ],
+  "caps": [
+   [
+    "eric",
+    0.0,
+    "Then something goes wrong."
+   ],
+   [
+    "eric",
+    2.24,
+    "Fraud. A dispute. And the first time they ever speak to a"
+   ],
+   [
+    "eric",
+    6.16,
+    "person is during that complicated issue, and they're"
+   ],
+   [
+    "eric",
+    9.2,
+    "already upset."
+   ],
+   [
+    "daniel",
+    10.6,
+    "They've fought the bot. They're repeating themselves to a"
+   ],
+   [
+    "daniel",
+    13.72,
+    "stranger."
+   ],
+   [
+    "eric",
+    14.64,
+    "And the relationship starts in a crisis."
+   ],
+   [
+    "eric",
+    17.28,
+    "In financial services, the relationship is the product."
+   ],
+   [
+    "daniel",
+    20.96,
+    "So don't let the first human conversation be the worst"
+   ],
+   [
+    "daniel",
+    24.32,
+    "one."
+   ]
+  ]
+ },
+ "year-surge": {
+  "hash": "5b455007e81c",
+  "sec": 15.57,
+  "segs": [
+   [
+    "daniel",
+    0.0,
+    5.6
+   ],
+   [
+    "eric",
+    5.6,
+    12.0
+   ],
+   [
+    "daniel",
+    12.0,
+    14.24
+   ],
+   [
+    "eric",
+    14.24,
+    15.52
+   ]
+  ],
+  "caps": [
+   [
+    "daniel",
+    0.14,
+    "And it's not just how it feels."
+   ],
+   [
+    "daniel",
+    2.56,
+    "A fraud event spikes the volume overnight..."
+   ],
+   [
+    "eric",
+    5.6,
+    "The agent scales instantly."
+   ],
+   [
+    "eric",
+    8.0,
+    "The back office, the reviewers, the complaint handlers"
+   ],
+   [
+    "eric",
+    11.28,
+    "don't."
+   ],
+   [
+    "daniel",
+    12.0,
+    "So budget for the whole system..."
+   ],
+   [
+    "eric",
+    14.24,
+    "...not just the bot."
+   ]
+  ]
+ }
+}
