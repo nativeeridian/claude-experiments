@@ -58,7 +58,7 @@ function liveBuild(){
       html: '<div class="no" style="--tc:' + t.c + '">' + t.n + '</div><svg viewBox="0 0 200 120" aria-hidden="true">' + t.icon + '</svg><h5>' + t.t + '</h5><p>' + t.s + '</p>'});
   });
   LN.qr = sheet({zone: "CMP", cls: "card qrc", w: 9.4, h: 12, pw: 420, x: 0, y: 8, z: ZC - 2.2, inYaw: 0,
-    html: '<span class="kk">The full album</span><div class="qr" role="img" aria-label="QR code for ' + LIVE_URL + '">' + LIVE_QR + '</div><b>Voice Is the OS</b><p>' + LIVE_URL.replace(/^https:\/\//, "").replace(/\/$/, "") + '</p>'});
+    html: '<span class="kk">The full album</span><div class="qr" role="img" aria-label="QR code for ' + LIVE_URL + '">' + LIVE_QR + '</div><b>Voice Is the OS</b>'});
 }
 function closePose(k, d){
   const ph = PORT(), set = (s, q) => { G.killTweensOf(s, "x,y,z,roll"); if (d) G.to(s, Object.assign({duration: 1.1, ease: "power3.inOut"}, q)); else Object.assign(s, q); };
