@@ -379,6 +379,27 @@ body.live:not(.remix) #duo .spk{visibility:hidden}
 .sh.mscreen .q span{font:700 15px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:#2cc6e4}
 .sh.mscreen .q b{margin-top:12px;font:600 33px/1.15 var(--display);letter-spacing:-.02em}
 .sh.mscreen .q4 b{color:#ffbd2e}
+/* the restaurant: the phone, the kitchen, what gets served */
+.sh.card.pipe{padding:22px 28px;display:flex;flex-direction:column}
+.sh.pipe .pp{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr) 48px minmax(0,1fr);gap:10px;align-items:stretch;margin-top:14px;flex:1}
+.sh.pipe .st{position:relative;border:2.5px solid #0b0d1c;border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fbfaf6;transition:background .5s}
+.sh.pipe .st svg{width:62px;height:62px;fill:none;stroke:#0b0d1c;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.sh.pipe .st svg .ac{stroke:#2cc6e4}
+.sh.pipe .st b{margin-top:6px;font:600 25px/1.1 var(--display);letter-spacing:-.02em}
+.sh.pipe .st span{margin-top:5px;font:600 15px/1.3 var(--body);color:#3a3550}
+.sh.pipe .ar{display:grid;place-items:center}
+.sh.pipe .ar svg{width:40px;fill:none;stroke:#0b0d1c;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.sh.pipe .flow,.sh.pipe .rail{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:7px;margin-top:14px}
+.sh.pipe i.bk{display:block;width:34px;height:20px;border-radius:6px;background:#2cc6e4;border:2px solid #0b0d1c;opacity:0;transform:scale(.4);transition:opacity .3s var(--d,0s),transform .45s cubic-bezier(.3,1.6,.5,1) var(--d,0s)}
+.sh.pipe i.tk{display:block;width:24px;height:32px;border-radius:3px;background:#f4f0e6;border:2px solid #0b0d1c;opacity:0;transform:translateY(-14px);transition:opacity .3s var(--d,0s),transform .4s cubic-bezier(.3,1.6,.5,1) var(--d,0s)}
+.sh.pipe i.tk.more{background:#ff6748}
+.sh.pipe.k1 i.bk:not(.more),.sh.pipe.k1 i.tk:not(.more){opacity:1;transform:none}
+.sh.pipe.k2 i.more{opacity:1;transform:none}
+.sh.pipe.k2 .kt{background:rgba(255,103,72,.16)}
+.sh.pipe .sz{position:absolute;right:10px;top:12px;transform:rotate(-8deg) scale(1.7);opacity:0;border:3px solid #e0482c;color:#e0482c;background:rgba(251,250,246,.9);font:800 15px/1 var(--body);font-style:normal;letter-spacing:.18em;text-transform:uppercase;padding:7px 10px 6px;border-radius:3px;transition:opacity .12s ease 1.2s,transform .22s cubic-bezier(.4,1.8,.6,1) 1.2s}
+.sh.pipe.k2 .sz{opacity:1;transform:rotate(-8deg)}
+/* the wormhole's stops keep their real note from the line */
+body.live #chead.era .sub{display:block}
 /* one customer's year */
 .sh.card.yearstrip{padding:22px 28px;display:flex;flex-direction:column}
 .sh.yearstrip .cal{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin-top:16px;flex:1}
@@ -3670,18 +3691,33 @@ scene("YEAR", {
       html: '<span class="kk">One customer’s year</span><div class="cal">' + cal + '</div>' +
         '<div class="leg"><span><i class="ag"></i>Handled by the agent</span><span class="lh"><i class="hu"></i>First person they talk to</span></div>' +
         '<div class="crew"><span>The people behind the agent</span><svg viewBox="0 0 20 28" aria-hidden="true"><circle cx="10" cy="7" r="5"/><path d="M2 27c0-6 3.5-10 8-10s8 4 8 10z"/></svg><svg viewBox="0 0 20 28" aria-hidden="true"><circle cx="10" cy="7" r="5"/><path d="M2 27c0-6 3.5-10 8-10s8 4 8 10z"/></svg><svg viewBox="0 0 20 28" aria-hidden="true"><circle cx="10" cy="7" r="5"/><path d="M2 27c0-6 3.5-10 8-10s8 4 8 10z"/></svg><div class="bl"><em></em><b>Backlog</b></div></div>'});
+    const bk = (n, more) => Array.from({length: n}, (_, j) => '<i class="bk' + (more ? " more" : "") + '" style="--d:' + (j * 0.06).toFixed(2) + 's"></i>').join("");
+    const tk = (n, more) => Array.from({length: n}, (_, j) => '<i class="tk' + (more ? " more" : "") + '" style="--d:' + (j * 0.07).toFixed(2) + 's"></i>').join("");
+    const ar = '<div class="ar"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12h32M26 4l8 8-8 8"/></svg></div>';
+    ssh("pipe", {cls: "card pipe", w: 31, h: 10.4, pw: 1240, x: 0, y: 9.4, z: -2.4, inYaw: 0, inY: -3,
+      html: '<span class="kk">Take a restaurant</span><div class="pp">' +
+        '<div class="st ph"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="18" y="5" width="24" height="50" rx="5"/><path class="ac" d="M24 27v8M28 22v18M32 25v12M36 29v4"/></svg><b>The phone</b><span>A voice agent answers every call</span><div class="flow">' + bk(6) + bk(8, true) + '</div></div>' + ar +
+        '<div class="st kt"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M18 34c-6 0-10-5-10-10s5-10 11-9c2-6 7-9 11-9s9 3 11 9c6-1 11 3 11 9s-4 10-10 10z"/><path d="M18 34v14h24V34M18 42h24"/></svg><b>The kitchen</b><span>Exactly the same size</span><div class="rail">' + tk(5) + tk(11, true) + '</div><em class="sz">Same size</em></div>' + ar +
+        '<div class="st sv"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="34" cy="32" r="19"/><circle cx="34" cy="32" r="11"/><path d="M6 12v12M10 12v12M8 24v24"/></svg><b>Served</b><span>Only what the kitchen can cook</span><div class="flow">' + bk(5) + '</div></div>' +
+        '</div>'});
   },
   beats: {
     "year-routine": {cam: look(0, 8.4, -2, 0.0, -0.02, 33, {oy: -0.1, pd: 0.42, creep: {dist: "-=1.5"}}), show: ["year"], at: {year: 0.4}, focus: 33},
     "year-crisis": {cam: look(6, 8.6, -2, -0.05, -0.02, 27, {oy: -0.1, pd: 0.4, creep: {dist: "-=1"}}), show: ["year"], focus: 27},
-    "year-surge": {cam: look(3, 7.6, -2, -0.02, -0.04, 31, {oy: -0.1, pd: 0.42, creep: {dist: "-=1"}}), show: ["year"], focus: 31}
+    kitchen: {cam: look(0, 9.0, -2, 0.0, -0.02, 27, {oy: -0.12, pd: 0.42, creep: {dist: "-=1"}}), show: ["pipe"], at: {pipe: 0.4}, focus: 27}
   },
   state(id, d){
-    const e = SCN.YEAR.P.year.e, k = {"year-routine": 1, "year-crisis": 2, "year-surge": 3}[id];
+    const pe = SCN.YEAR.P.pipe.e; pe.classList.remove("k1", "k2");
+    if (id === "kitchen"){ if (d) G.delayedCall(1.0, () => { if (BEATS[cur].id === id) pe.classList.add("k1"); }); else pe.classList.add("k1"); return; }
+    const e = SCN.YEAR.P.year.e, k = {"year-routine": 1, "year-crisis": 2}[id];
     e.classList.remove("s1", "s2", "s3");
     if (!d){ for (let j = 1; j <= k; j++) e.classList.add("s" + j); return; }
     for (let j = 1; j < k; j++) e.classList.add("s" + j);
     G.delayedCall(0.9, () => { if (BEATS[cur].id === id) e.classList.add("s" + k); });
+  },
+  update(T, dt, id){
+    // the bookings double the moment Daniel says so
+    if (id === "kitchen" && LV.cc && /Twice|same size/i.test(LV.cc)) SCN.YEAR.P.pipe.e.classList.add("k1", "k2");
   },
   puck(id){ return null; }
 });
@@ -3990,18 +4026,18 @@ const LIVE_SEGS = [
       "Three parts: how they won the room, what it felt like, and what it means for us."]}},
   {key: "room", name: "The marketing masterclass", act: 1, who: "show", beats: {live: ["venue", "quote", "ambition", "play-3"], remix: ["venue", "quote"]}, target: {live: 44, remix: 33}},
   {key: "demo", name: "The keynote and the live demo", act: 1, who: "show", beats: {live: ["live-fear", "live-live", "live-proof"], remix: ["live-live", "live-proof"]}, target: {live: 46, remix: 56}},
-  {key: "booth", name: "The booths where I tried it", act: 1, who: "show", beats: ["booths-try", "booths-banco", "booths-proof", "play-ahead"], target: {live: 56, remix: 58}},
+  {key: "booth", name: "The booths where I tried it", act: 1, who: "show", beats: ["booths-try", "booths-banco", "booths-proof", "play-ahead"], target: {live: 56, remix: 59}},
   {key: "steal", name: "What we can steal", act: 1, who: "you", cuts: ["live"], target: {live: 40}, notes: {
     live: ["Four moves worth stealing: let the room make the argument, demo live, talk to the buyer, let people try it.",
       "At the Bancolombia booth I asked how to send money. It told me how. It didn't do it for me.",
       "That's the gap between answering and acting. The next wave of agents moves the money."]}},
-  {key: "worm", name: "The merch line", act: 2, who: "show", beats: {live: ["portal", "phonograph", "answering-machine", "voice-agent", "twist"], remix: ["portal", "phonograph", "voice-agent", "merch", "merch-line"]}, target: {live: 68, remix: 99}},
+  {key: "worm", name: "The merch line", act: 2, who: "show", beats: {live: ["portal", "phonograph", "answering-machine", "voice-agent", "twist"], remix: ["portal", "phonograph", "answering-machine", "voice-agent", "merch", "merch-line"]}, target: {live: 68, remix: 118}},
   {key: "moves", name: "Where the friction moves", act: 2, who: "you", cuts: ["live"], target: {live: 30}, notes: {
     live: ["We stood in that line for an hour. Three spoken questions for every person.",
       "The newest machine made talking easier, and it made the line longer.",
       "Friction doesn't disappear. It moves. When we make something effortless, ask where the effort lands."]}},
   {key: "waste", name: "Waste on the way to useful", act: 3, who: "show", beats: {live: ["ramp-ai", "ramp-waste", "ramp-useful", "ramp-sandbox"], remix: ["ramp-ai", "ramp-waste", "ramp-sandbox"]}, target: {live: 54, remix: 47}},
-  {key: "cost", name: "The hidden cost of AI", act: 3, who: "show", beats: {live: ["cost-hidden", "cost-demand", "cost-moves", "cost-bank"], remix: ["cost-hidden", "year-routine", "year-crisis", "year-surge"]}, target: {live: 75, remix: 73}},
+  {key: "cost", name: "The hidden cost of AI", act: 3, who: "show", beats: {live: ["cost-hidden", "cost-demand", "cost-moves", "cost-bank"], remix: ["cost-hidden", "year-routine", "year-crisis", "kitchen"]}, target: {live: 75, remix: 82}},
   {key: "close", name: "Three takeaways", act: 4, who: "you", beats: ["close-1", "close-2", "close-3", "board"], target: {live: 75, remix: 95}, notes: {
     "close-1": ["Voice is the OS. You talk, it listens, and then it acts.", "The first wave of agents answered questions. The next wave does things."],
     "close-2": ["Waste on the way to useful. Some waste is the price of usefulness.", "A sanctioned sandbox gets us there, and it's far cheaper than the shadow AI that fills the gap."],
@@ -4015,7 +4051,7 @@ const LIVE_NEW = {
   "merch-line": {tr: 12, label: "The bottleneck", head: {kick: "THE TWIST", h: "Friction doesn't disappear.", acc: "It moves."}},
   "year-routine": {tr: 6, label: "One customer's year", head: {kick: "ONE CUSTOMER'S YEAR", h: "The agent handles", acc: "every easy moment."}},
   "year-crisis": {tr: 6, label: "The first human conversation", head: {kick: "ONE CUSTOMER'S YEAR", h: "Don't let the first human conversation", acc: "be the worst one."}},
-  "year-surge": {tr: 6, label: "The surge", head: {kick: "THE 360-DEGREE COST", h: "Budget for the whole system,", acc: "not just the bot."}}
+  kitchen: {tr: 6, label: "The kitchen", head: {kick: "THE 360-DEGREE COST", h: "Budget for the whole system,", acc: "not just the bot."}}
 };
 const LIVE_HEAD = {remix: {
   "live-live": {kick: "10:00 AM \u00b7 OPENING KEYNOTE", h: "Mati Staniszewski, co-founder and CEO,", acc: "ran a real customer relationship live."},

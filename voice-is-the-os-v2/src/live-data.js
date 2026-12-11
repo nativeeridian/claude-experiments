@@ -17,18 +17,18 @@ const LIVE_SEGS = [
       "Three parts: how they won the room, what it felt like, and what it means for us."]}},
   {key: "room", name: "The marketing masterclass", act: 1, who: "show", beats: {live: ["venue", "quote", "ambition", "play-3"], remix: ["venue", "quote"]}, target: {live: 44, remix: 33}},
   {key: "demo", name: "The keynote and the live demo", act: 1, who: "show", beats: {live: ["live-fear", "live-live", "live-proof"], remix: ["live-live", "live-proof"]}, target: {live: 46, remix: 56}},
-  {key: "booth", name: "The booths where I tried it", act: 1, who: "show", beats: ["booths-try", "booths-banco", "booths-proof", "play-ahead"], target: {live: 56, remix: 58}},
+  {key: "booth", name: "The booths where I tried it", act: 1, who: "show", beats: ["booths-try", "booths-banco", "booths-proof", "play-ahead"], target: {live: 56, remix: 59}},
   {key: "steal", name: "What we can steal", act: 1, who: "you", cuts: ["live"], target: {live: 40}, notes: {
     live: ["Four moves worth stealing: let the room make the argument, demo live, talk to the buyer, let people try it.",
       "At the Bancolombia booth I asked how to send money. It told me how. It didn't do it for me.",
       "That's the gap between answering and acting. The next wave of agents moves the money."]}},
-  {key: "worm", name: "The merch line", act: 2, who: "show", beats: {live: ["portal", "phonograph", "answering-machine", "voice-agent", "twist"], remix: ["portal", "phonograph", "voice-agent", "merch", "merch-line"]}, target: {live: 68, remix: 99}},
+  {key: "worm", name: "The merch line", act: 2, who: "show", beats: {live: ["portal", "phonograph", "answering-machine", "voice-agent", "twist"], remix: ["portal", "phonograph", "answering-machine", "voice-agent", "merch", "merch-line"]}, target: {live: 68, remix: 118}},
   {key: "moves", name: "Where the friction moves", act: 2, who: "you", cuts: ["live"], target: {live: 30}, notes: {
     live: ["We stood in that line for an hour. Three spoken questions for every person.",
       "The newest machine made talking easier, and it made the line longer.",
       "Friction doesn't disappear. It moves. When we make something effortless, ask where the effort lands."]}},
   {key: "waste", name: "Waste on the way to useful", act: 3, who: "show", beats: {live: ["ramp-ai", "ramp-waste", "ramp-useful", "ramp-sandbox"], remix: ["ramp-ai", "ramp-waste", "ramp-sandbox"]}, target: {live: 54, remix: 47}},
-  {key: "cost", name: "The hidden cost of AI", act: 3, who: "show", beats: {live: ["cost-hidden", "cost-demand", "cost-moves", "cost-bank"], remix: ["cost-hidden", "year-routine", "year-crisis", "year-surge"]}, target: {live: 75, remix: 73}},
+  {key: "cost", name: "The hidden cost of AI", act: 3, who: "show", beats: {live: ["cost-hidden", "cost-demand", "cost-moves", "cost-bank"], remix: ["cost-hidden", "year-routine", "year-crisis", "kitchen"]}, target: {live: 75, remix: 82}},
   {key: "close", name: "Three takeaways", act: 4, who: "you", beats: ["close-1", "close-2", "close-3", "board"], target: {live: 75, remix: 95}, notes: {
     "close-1": ["Voice is the OS. You talk, it listens, and then it acts.", "The first wave of agents answered questions. The next wave does things."],
     "close-2": ["Waste on the way to useful. Some waste is the price of usefulness.", "A sanctioned sandbox gets us there, and it's far cheaper than the shadow AI that fills the gap."],
@@ -42,7 +42,7 @@ const LIVE_NEW = {
   "merch-line": {tr: 12, label: "The bottleneck", head: {kick: "THE TWIST", h: "Friction doesn't disappear.", acc: "It moves."}},
   "year-routine": {tr: 6, label: "One customer's year", head: {kick: "ONE CUSTOMER'S YEAR", h: "The agent handles", acc: "every easy moment."}},
   "year-crisis": {tr: 6, label: "The first human conversation", head: {kick: "ONE CUSTOMER'S YEAR", h: "Don't let the first human conversation", acc: "be the worst one."}},
-  "year-surge": {tr: 6, label: "The surge", head: {kick: "THE 360-DEGREE COST", h: "Budget for the whole system,", acc: "not just the bot."}}
+  kitchen: {tr: 6, label: "The kitchen", head: {kick: "THE 360-DEGREE COST", h: "Budget for the whole system,", acc: "not just the bot."}}
 };
 const LIVE_HEAD = {remix: {
   "live-live": {kick: "10:00 AM \u00b7 OPENING KEYNOTE", h: "Mati Staniszewski, co-founder and CEO,", acc: "ran a real customer relationship live."},
