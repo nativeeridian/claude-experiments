@@ -13,7 +13,7 @@ import argparse, html, json, os
 here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.dirname(here)
 ap = argparse.ArgumentParser()
-ap.add_argument('--site-url', default='https://nativeeridian.github.io/claude-experiments/voice-is-the-os-v2/',
+ap.add_argument('--site-url', default='https://voice-is-the-os-cb.nativeeridian.workers.dev/',
                 help='where the full album lives; used for the canonical link and the share card (keep the trailing slash)')
 ap.add_argument('--env', default=os.path.join(here, 'voice-envelopes.json'), help='voice envelopes, one per narration line')
 a = ap.parse_args()
