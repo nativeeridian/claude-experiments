@@ -560,23 +560,28 @@
   ]
  },
  "portal": {
-  "hash": "8420732ae86b",
-  "sec": 17.95,
+  "hash": "86960da63eb5",
+  "sec": 22.67,
   "segs": [
    [
     "eric",
     0.0,
-    7.04
+    7.24
    ],
    [
     "daniel",
-    7.04,
-    10.12
+    7.24,
+    10.44
    ],
    [
     "eric",
-    10.12,
-    18.0
+    10.44,
+    18.96
+   ],
+   [
+    "daniel",
+    18.96,
+    22.72
    ]
   ],
   "caps": [
@@ -592,23 +597,38 @@
    ],
    [
     "eric",
-    6.56,
+    6.8,
     "Hall."
    ],
    [
     "daniel",
-    7.33,
+    7.5,
     "It's not a big floor. How long could that take?"
    ],
    [
     "eric",
-    10.76,
-    "It felt like a century. We couldn't work out why."
+    11.12,
+    "It felt like waiting a century."
    ],
    [
     "eric",
-    14.56,
-    "So we went through it, one talking machine at a time."
+    13.44,
+    "So let a few talking machines tell you how that wait felt."
+   ],
+   [
+    "eric",
+    17.12,
+    "Picture falling through a wormhole."
+   ],
+   [
+    "daniel",
+    19.04,
+    "A century of talking machines."
+   ],
+   [
+    "daniel",
+    21.92,
+    "After you."
    ]
   ]
  },
@@ -1159,65 +1179,90 @@
    ]
   ]
  },
- "year-surge": {
-  "hash": "5b455007e81c",
-  "sec": 15.57,
+ "kitchen": {
+  "hash": "f7e4b9b9a1f0",
+  "sec": 24.84,
   "segs": [
    [
-    "daniel",
+    "eric",
     0.0,
-    5.6
-   ],
-   [
-    "eric",
-    5.6,
-    12.0
+    7.48
    ],
    [
     "daniel",
-    12.0,
-    14.24
+    7.48,
+    10.24
    ],
    [
     "eric",
-    14.24,
-    15.52
+    10.24,
+    10.88
+   ],
+   [
+    "daniel",
+    10.88,
+    13.84
+   ],
+   [
+    "eric",
+    13.84,
+    21.28
+   ],
+   [
+    "daniel",
+    21.28,
+    23.68
+   ],
+   [
+    "eric",
+    23.68,
+    24.88
    ]
   ],
   "caps": [
    [
-    "daniel",
-    0.14,
-    "And it's not just how it feels."
-   ],
-   [
-    "daniel",
-    2.56,
-    "A fraud event spikes the volume overnight..."
+    "eric",
+    0.0,
+    "Or take a restaurant. It puts a voice agent on the phone."
    ],
    [
     "eric",
-    5.6,
-    "The agent scales instantly."
-   ],
-   [
-    "eric",
-    8.0,
-    "The back office, the reviewers, the complaint handlers"
-   ],
-   [
-    "eric",
-    11.28,
-    "don't."
+    3.68,
+    "Every call answered, every table booked, nobody on hold."
    ],
    [
     "daniel",
-    12.0,
+    7.76,
+    "Brilliant. Twice the bookings."
+   ],
+   [
+    "eric",
+    10.24,
+    "And the kitchen?"
+   ],
+   [
+    "daniel",
+    11.34,
+    "...is exactly the same size."
+   ],
+   [
+    "eric",
+    13.84,
+    "That's the 360. If demand generation is automated and it"
+   ],
+   [
+    "eric",
+    18.16,
+    "works, are you built for everything it sends you?"
+   ],
+   [
+    "daniel",
+    21.28,
     "So budget for the whole system..."
    ],
    [
     "eric",
-    14.24,
+    23.68,
     "...not just the bot."
    ]
   ]

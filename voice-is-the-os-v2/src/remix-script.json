@@ -2,119 +2,348 @@
   "about": "Voice Is the OS, the remix: Eric tells it (every first-person line is the presenter's own account), Daniel speaks for the room that wasn't there and pushes back. Facts come first in every section, then the banter. Bracketed words are emotion tags for the voice model; they are performed, not read. One clip per beat; tools/remix_voices.py voices only the clips that changed.",
   "model": "eleven_v4",
   "format": "mp3_44100_64",
-  "voices": {"eric": "cjVigY5qzO86Huf0OWal", "daniel": "onwK4e9ZLuTAKqWW03F9"},
+  "voices": {
+    "eric": "cjVigY5qzO86Huf0OWal",
+    "daniel": "onwK4e9ZLuTAKqWW03F9"
+  },
   "clips": {
     "badge": [
-      ["eric", "[warm] Voice is the OS. A recap of the ElevenLabs Summit in New York."],
-      ["daniel", "[dry] Which I didn't go to."],
-      ["eric", "[laughs] Which is why I'm here."]
+      [
+        "eric",
+        "[warm] Voice is the OS. A recap of the ElevenLabs Summit in New York."
+      ],
+      [
+        "daniel",
+        "[dry] Which I didn't go to."
+      ],
+      [
+        "eric",
+        "[laughs] Which is why I'm here."
+      ]
     ],
     "case": [
-      ["eric", "November eleventh, Lincoln Center. Two thousand people in a concert hall, live demos, partner booths, and thirteen launches and upgrades. I watched two things at once. A company pitching voice as the operating layer for software: you talk, it listens, and then it acts. And a masterclass in how to launch it."],
-      ["daniel", "[direct] Most of this room wasn't there. So tell us what actually happened, and what it means if you work somewhere a regulator reads the transcripts."],
-      ["eric", "[confident] Deal."]
+      [
+        "eric",
+        "November eleventh, Lincoln Center. Two thousand people in a concert hall, live demos, partner booths, and thirteen launches and upgrades. I watched two things at once. A company pitching voice as the operating layer for software: you talk, it listens, and then it acts. And a masterclass in how to launch it."
+      ],
+      [
+        "daniel",
+        "[direct] Most of this room wasn't there. So tell us what actually happened, and what it means if you work somewhere a regulator reads the transcripts."
+      ],
+      [
+        "eric",
+        "[confident] Deal."
+      ]
     ],
     "venue": [
-      ["eric", "First, the venue. ElevenLabs didn't rent a convention center or a hotel ballroom. They held it in David Geffen Hall, the home of the New York Philharmonic."],
-      ["daniel", "[scoffs] Bit much, isn't it?"]
+      [
+        "eric",
+        "First, the venue. ElevenLabs didn't rent a convention center or a hotel ballroom. They held it in David Geffen Hall, the home of the New York Philharmonic."
+      ],
+      [
+        "daniel",
+        "[scoffs] Bit much, isn't it?"
+      ]
     ],
     "quote": [
-      ["eric", "Think about it. If your whole bet is voices so lifelike you forget they're synthetic..."],
-      ["daniel", "[slowly, getting it] ...you put that bet in a building engineered for sound."],
-      ["eric", "You don't tell people your voices sound real. You book the room where sound gets judged."],
-      ["daniel", "[laughs] Okay. That's good."]
+      [
+        "eric",
+        "Think about it. If your whole bet is voices so lifelike you forget they're synthetic..."
+      ],
+      [
+        "daniel",
+        "[slowly, getting it] ...you put that bet in a building engineered for sound."
+      ],
+      [
+        "eric",
+        "You don't tell people your voices sound real. You book the room where sound gets judged."
+      ],
+      [
+        "daniel",
+        "[laughs] Okay. That's good."
+      ]
     ],
     "live-live": [
-      ["eric", "Then the opening keynote, at ten. Mati Staniszewski, ElevenLabs' co-founder and CEO. He walked through a real customer relationship on the ElevenLabs agent platform, from intake, to follow-up, to conversion."],
-      ["daniel", "[curious] With an actual agent?"],
-      ["eric", "A voice agent orchestrating it in real time, between him, a real customer, and the exact moment a human stepped in. And he told it in outcomes, not architecture. Something a CFO could repeat on Monday."]
+      [
+        "eric",
+        "Then the opening keynote, at ten. Mati Staniszewski, ElevenLabs' co-founder and CEO. He walked through a real customer relationship on the ElevenLabs agent platform, from intake, to follow-up, to conversion."
+      ],
+      [
+        "daniel",
+        "[curious] With an actual agent?"
+      ],
+      [
+        "eric",
+        "A voice agent orchestrating it in real time, between him, a real customer, and the exact moment a human stepped in. And he told it in outcomes, not architecture. Something a CFO could repeat on Monday."
+      ]
     ],
     "live-proof": [
-      ["daniel", "[nervous] Live? Anyone who's run an AI demo knows it can go off the rails in front of the room."],
-      ["eric", "No sizzle reel, no recording. It was flawless. Live is the only demo that proves reliability. A recording only proves editing."],
-      ["daniel", "[challenging] One flawless demo proves it worked once. On their stage."],
-      ["eric", "[laughs] Fair. So outside the hall, they let you try it yourself."]
+      [
+        "daniel",
+        "[nervous] Live? Anyone who's run an AI demo knows it can go off the rails in front of the room."
+      ],
+      [
+        "eric",
+        "No sizzle reel, no recording. It was flawless. Live is the only demo that proves reliability. A recording only proves editing."
+      ],
+      [
+        "daniel",
+        "[challenging] One flawless demo proves it worked once. On their stage."
+      ],
+      [
+        "eric",
+        "[laughs] Fair. So outside the hall, they let you try it yourself."
+      ]
     ],
     "booths-try": [
-      ["eric", "Partners set up booths with their own agents running live, and you could walk up and talk to them."],
-      ["daniel", "[intrigued] Ask it anything?"],
-      ["eric", "Anything in its scope. That turned out to be the interesting part."]
+      [
+        "eric",
+        "Partners set up booths with their own agents running live, and you could walk up and talk to them."
+      ],
+      [
+        "daniel",
+        "[intrigued] Ask it anything?"
+      ],
+      [
+        "eric",
+        "Anything in its scope. That turned out to be the interesting part."
+      ]
     ],
     "booths-banco": [
-      ["eric", "I tried Bancolombia's customer support agent. Headphones on, hold a button, ask about the bank. It was impressive, and honest about where it is. One of the suggested questions was: how can I send money?"],
-      ["daniel", "[curious] And?"],
-      ["eric", "It told me how. It didn't do it for me."],
-      ["daniel", "[emphatic] Good. That's the hard part. An agent that answers is a content problem. An agent that acts is a controls problem."]
+      [
+        "eric",
+        "I tried Bancolombia's customer support agent. Headphones on, hold a button, ask about the bank. It was impressive, and honest about where it is. One of the suggested questions was: how can I send money?"
+      ],
+      [
+        "daniel",
+        "[curious] And?"
+      ],
+      [
+        "eric",
+        "It told me how. It didn't do it for me."
+      ],
+      [
+        "daniel",
+        "[emphatic] Good. That's the hard part. An agent that answers is a content problem. An agent that acts is a controls problem."
+      ]
     ],
     "booths-proof": [
-      ["eric", "A keynote creates belief."],
-      ["daniel", "[warmer] A booth creates proof."]
+      [
+        "eric",
+        "A keynote creates belief."
+      ],
+      [
+        "daniel",
+        "[warmer] A booth creates proof."
+      ]
     ],
     "play-ahead": [
-      ["daniel", "[wry] Though much of what they announced is still preview, or roadmap."],
-      ["eric", "[laughs] True. The story runs ahead of the product. Great marketing buys attention. Now they have to ship into it."]
+      [
+        "daniel",
+        "[wry] Though much of what they announced is still preview, or roadmap."
+      ],
+      [
+        "eric",
+        "[laughs] True. The story runs ahead of the product. Great marketing buys attention. Now they have to ship into it."
+      ]
     ],
     "portal": [
-      ["eric", "Then, between sessions, we went to get some free merch. The line wrapped around the entire floor of David Geffen Hall."],
-      ["daniel", "[skeptical] It's not a big floor. How long could that take?"],
-      ["eric", "[sighs] It felt like a century. We couldn't work out why. So we went through it, one talking machine at a time."]
+      [
+        "eric",
+        "Then, between sessions, we went to get some free merch. The line wrapped around the entire floor of David Geffen Hall."
+      ],
+      [
+        "daniel",
+        "[skeptical] It's not a big floor. How long could that take?"
+      ],
+      [
+        "eric",
+        "[sighs] It felt like waiting a century. So let a few talking machines tell you how that wait felt. Picture falling through a wormhole."
+      ],
+      [
+        "daniel",
+        "[amused] A century of talking machines. After you."
+      ]
     ],
     "merch": [
-      ["eric", "And there it was. Three booths, each with a touchscreen, a pair of headphones, and an ElevenLabs voice agent taking merch orders."],
-      ["daniel", "[dry] Easy enough."],
-      ["eric", "Before it handed anything over, it asked three spoken questions. First: what is ASR?"],
-      ["daniel", "[incredulous] For free merch?"],
-      ["eric", "As far as I heard, nobody on stage said ASR all day. The second was about voice agents. And the third: what is the best voice model out there?"],
-      ["daniel", "[laughs] Let me guess."],
-      ["eric", "ElevenLabs."]
+      [
+        "eric",
+        "And there it was. Three booths, each with a touchscreen, a pair of headphones, and an ElevenLabs voice agent taking merch orders."
+      ],
+      [
+        "daniel",
+        "[dry] Easy enough."
+      ],
+      [
+        "eric",
+        "Before it handed anything over, it asked three spoken questions. First: what is ASR?"
+      ],
+      [
+        "daniel",
+        "[incredulous] For free merch?"
+      ],
+      [
+        "eric",
+        "As far as I heard, nobody on stage said ASR all day. The second was about voice agents. And the third: what is the best voice model out there?"
+      ],
+      [
+        "daniel",
+        "[laughs] Let me guess."
+      ],
+      [
+        "eric",
+        "ElevenLabs."
+      ]
     ],
     "merch-line": [
-      ["daniel", "[dry] So, three questions, plus the retries, times every person in that line..."],
-      ["eric", "Well over an hour."],
-      ["daniel", "The thing built to remove friction..."],
-      ["eric", "[laughs] ...was the bottleneck."],
-      ["daniel", "[quietly] Friction doesn't disappear."],
-      ["eric", "It moves."]
+      [
+        "daniel",
+        "[dry] So, three questions, plus the retries, times every person in that line..."
+      ],
+      [
+        "eric",
+        "Well over an hour."
+      ],
+      [
+        "daniel",
+        "The thing built to remove friction..."
+      ],
+      [
+        "eric",
+        "[laughs] ...was the bottleneck."
+      ],
+      [
+        "daniel",
+        "[quietly] Friction doesn't disappear."
+      ],
+      [
+        "eric",
+        "It moves."
+      ]
     ],
     "ramp-ai": [
-      ["eric", "The day closed at four-thirty with Ramp's CEO, Eric Glyman, in conversation with Mati. Not a product tour. Something harder: how a company actually captures the potential of AI."],
-      ["daniel", "[interested] Go on."]
+      [
+        "eric",
+        "The day closed at four-thirty with Ramp's CEO, Eric Glyman, in conversation with Mati. Not a product tour. Something harder: how a company actually captures the potential of AI."
+      ],
+      [
+        "daniel",
+        "[interested] Go on."
+      ]
     ],
     "ramp-waste": [
-      ["eric", "His idea: you have to waste some AI to get to useful AI. People need room to try the tools, burn some cycles, and learn what works."],
-      ["daniel", "[incredulous] In a bank? Say that to a risk committee."]
+      [
+        "eric",
+        "His idea: you have to waste some AI to get to useful AI. People need room to try the tools, burn some cycles, and learn what works."
+      ],
+      [
+        "daniel",
+        "[incredulous] In a bank? Say that to a risk committee."
+      ]
     ],
     "ramp-sandbox": [
-      ["eric", "[calm] I would. A sanctioned sandbox where people can experiment safely is how you get to useful. And it's far cheaper than the shadow AI that fills the gap when there isn't one."],
-      ["daniel", "[conceding] Fine. But the waste has to end in purpose."],
-      ["eric", "That was exactly his point."]
+      [
+        "eric",
+        "[calm] I would. A sanctioned sandbox where people can experiment safely is how you get to useful. And it's far cheaper than the shadow AI that fills the gap when there isn't one."
+      ],
+      [
+        "daniel",
+        "[conceding] Fine. But the waste has to end in purpose."
+      ],
+      [
+        "eric",
+        "That was exactly his point."
+      ]
     ],
     "cost-hidden": [
-      ["eric", "The session I've thought about most was the scaling panel: AWS, McKinsey and ElevenLabs. Matt Yanchyshyn from AWS named the cost almost nobody talks about. He called it the 360-degree cost of AI."],
-      ["daniel", "[curious] Meaning what?"]
+      [
+        "eric",
+        "The session I've thought about most was the scaling panel: AWS, McKinsey and ElevenLabs. Matt Yanchyshyn from AWS named the cost almost nobody talks about. He called it the 360-degree cost of AI."
+      ],
+      [
+        "daniel",
+        "[curious] Meaning what?"
+      ]
     ],
     "year-routine": [
-      ["eric", "Picture one customer's year. The agent handles every easy moment. A balance, a card question, a fee. Fast, cheap, no waiting."],
-      ["daniel", "[approving] Sounds like the plan."]
+      [
+        "eric",
+        "Picture one customer's year. The agent handles every easy moment. A balance, a card question, a fee. Fast, cheap, no waiting."
+      ],
+      [
+        "daniel",
+        "[approving] Sounds like the plan."
+      ]
     ],
     "year-crisis": [
-      ["eric", "Then something goes wrong. Fraud. A dispute. And the first time they ever speak to a person is during that complicated issue, and they're already upset."],
-      ["daniel", "[quietly] They've fought the bot. They're repeating themselves to a stranger."],
-      ["eric", "And the relationship starts in a crisis. In financial services, the relationship is the product."],
-      ["daniel", "So don't let the first human conversation be the worst one."]
+      [
+        "eric",
+        "Then something goes wrong. Fraud. A dispute. And the first time they ever speak to a person is during that complicated issue, and they're already upset."
+      ],
+      [
+        "daniel",
+        "[quietly] They've fought the bot. They're repeating themselves to a stranger."
+      ],
+      [
+        "eric",
+        "And the relationship starts in a crisis. In financial services, the relationship is the product."
+      ],
+      [
+        "daniel",
+        "So don't let the first human conversation be the worst one."
+      ]
     ],
-    "year-surge": [
-      ["daniel", "[emphatic] And it's not just how it feels. A fraud event spikes the volume overnight..."],
-      ["eric", "The agent scales instantly. The back office, the reviewers, the complaint handlers don't."],
-      ["daniel", "So budget for the whole system..."],
-      ["eric", "...not just the bot."]
+    "kitchen": [
+      [
+        "eric",
+        "Or take a restaurant. It puts a voice agent on the phone. Every call answered, every table booked, nobody on hold."
+      ],
+      [
+        "daniel",
+        "[pleased] Brilliant. Twice the bookings."
+      ],
+      [
+        "eric",
+        "And the kitchen?"
+      ],
+      [
+        "daniel",
+        "[pause, realizing] ...is exactly the same size."
+      ],
+      [
+        "eric",
+        "That's the 360. If demand generation is automated and it works, are you built for everything it sends you?"
+      ],
+      [
+        "daniel",
+        "So budget for the whole system..."
+      ],
+      [
+        "eric",
+        "...not just the bot."
+      ]
     ],
     "board": [
-      ["daniel", "[conspiratorial] Before we go, one disclosure, since voice agents owe you one..."],
-      ["eric", "[laughs] We're both ElevenLabs voices. Neither of us stood in that line."],
-      ["daniel", "[dry] Which is why, when the booth asked for the best voice model out there..."],
-      ["eric", "...we were never going to say anything else."],
-      ["daniel", "[warm] The one who actually stood in that line is right there."]
+      [
+        "daniel",
+        "[conspiratorial] Before we go, one disclosure, since voice agents owe you one..."
+      ],
+      [
+        "eric",
+        "[laughs] We're both ElevenLabs voices. Neither of us stood in that line."
+      ],
+      [
+        "daniel",
+        "[dry] Which is why, when the booth asked for the best voice model out there..."
+      ],
+      [
+        "eric",
+        "...we were never going to say anything else."
+      ],
+      [
+        "daniel",
+        "[warm] The one who actually stood in that line is right there."
+      ]
     ]
   }
 }

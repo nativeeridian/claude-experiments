@@ -72,18 +72,33 @@ scene("YEAR", {
       html: '<span class="kk">One customer’s year</span><div class="cal">' + cal + '</div>' +
         '<div class="leg"><span><i class="ag"></i>Handled by the agent</span><span class="lh"><i class="hu"></i>First person they talk to</span></div>' +
         '<div class="crew"><span>The people behind the agent</span><svg viewBox="0 0 20 28" aria-hidden="true"><circle cx="10" cy="7" r="5"/><path d="M2 27c0-6 3.5-10 8-10s8 4 8 10z"/></svg><svg viewBox="0 0 20 28" aria-hidden="true"><circle cx="10" cy="7" r="5"/><path d="M2 27c0-6 3.5-10 8-10s8 4 8 10z"/></svg><svg viewBox="0 0 20 28" aria-hidden="true"><circle cx="10" cy="7" r="5"/><path d="M2 27c0-6 3.5-10 8-10s8 4 8 10z"/></svg><div class="bl"><em></em><b>Backlog</b></div></div>'});
+    const bk = (n, more) => Array.from({length: n}, (_, j) => '<i class="bk' + (more ? " more" : "") + '" style="--d:' + (j * 0.06).toFixed(2) + 's"></i>').join("");
+    const tk = (n, more) => Array.from({length: n}, (_, j) => '<i class="tk' + (more ? " more" : "") + '" style="--d:' + (j * 0.07).toFixed(2) + 's"></i>').join("");
+    const ar = '<div class="ar"><svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12h32M26 4l8 8-8 8"/></svg></div>';
+    ssh("pipe", {cls: "card pipe", w: 31, h: 10.4, pw: 1240, x: 0, y: 9.4, z: -2.4, inYaw: 0, inY: -3,
+      html: '<span class="kk">Take a restaurant</span><div class="pp">' +
+        '<div class="st ph"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="18" y="5" width="24" height="50" rx="5"/><path class="ac" d="M24 27v8M28 22v18M32 25v12M36 29v4"/></svg><b>The phone</b><span>A voice agent answers every call</span><div class="flow">' + bk(6) + bk(8, true) + '</div></div>' + ar +
+        '<div class="st kt"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M18 34c-6 0-10-5-10-10s5-10 11-9c2-6 7-9 11-9s9 3 11 9c6-1 11 3 11 9s-4 10-10 10z"/><path d="M18 34v14h24V34M18 42h24"/></svg><b>The kitchen</b><span>Exactly the same size</span><div class="rail">' + tk(5) + tk(11, true) + '</div><em class="sz">Same size</em></div>' + ar +
+        '<div class="st sv"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="34" cy="32" r="19"/><circle cx="34" cy="32" r="11"/><path d="M6 12v12M10 12v12M8 24v24"/></svg><b>Served</b><span>Only what the kitchen can cook</span><div class="flow">' + bk(5) + '</div></div>' +
+        '</div>'});
   },
   beats: {
     "year-routine": {cam: look(0, 8.4, -2, 0.0, -0.02, 33, {oy: -0.1, pd: 0.42, creep: {dist: "-=1.5"}}), show: ["year"], at: {year: 0.4}, focus: 33},
     "year-crisis": {cam: look(6, 8.6, -2, -0.05, -0.02, 27, {oy: -0.1, pd: 0.4, creep: {dist: "-=1"}}), show: ["year"], focus: 27},
-    "year-surge": {cam: look(3, 7.6, -2, -0.02, -0.04, 31, {oy: -0.1, pd: 0.42, creep: {dist: "-=1"}}), show: ["year"], focus: 31}
+    kitchen: {cam: look(0, 9.0, -2, 0.0, -0.02, 27, {oy: -0.12, pd: 0.42, creep: {dist: "-=1"}}), show: ["pipe"], at: {pipe: 0.4}, focus: 27}
   },
   state(id, d){
-    const e = SCN.YEAR.P.year.e, k = {"year-routine": 1, "year-crisis": 2, "year-surge": 3}[id];
+    const pe = SCN.YEAR.P.pipe.e; pe.classList.remove("k1", "k2");
+    if (id === "kitchen"){ if (d) G.delayedCall(1.0, () => { if (BEATS[cur].id === id) pe.classList.add("k1"); }); else pe.classList.add("k1"); return; }
+    const e = SCN.YEAR.P.year.e, k = {"year-routine": 1, "year-crisis": 2}[id];
     e.classList.remove("s1", "s2", "s3");
     if (!d){ for (let j = 1; j <= k; j++) e.classList.add("s" + j); return; }
     for (let j = 1; j < k; j++) e.classList.add("s" + j);
     G.delayedCall(0.9, () => { if (BEATS[cur].id === id) e.classList.add("s" + k); });
+  },
+  update(T, dt, id){
+    // the bookings double the moment Daniel says so
+    if (id === "kitchen" && LV.cc && /Twice|same size/i.test(LV.cc)) SCN.YEAR.P.pipe.e.classList.add("k1", "k2");
   },
   puck(id){ return null; }
 });
