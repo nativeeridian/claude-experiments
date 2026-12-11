@@ -9,10 +9,10 @@ const LIVE_ACTS = ["", "How they won the room", "What it felt like", "What it me
 const LIVE_SEGS = [
   {key: "open", name: "Cold open", act: 0, who: "show", beats: ["badge", "case"], target: {live: 36, remix: 41}},
   {key: "why", name: "Why I went", act: 0, who: "you", target: {live: 40, remix: 30}, notes: {
-    live: ["[Your name], [your role]. I was at the ElevenLabs Summit at Lincoln Center on November 11.",
+    live: ["Carson Boykin. I was at the ElevenLabs Summit at Lincoln Center on November 11.",
       "Three parts: how they won the room, what it felt like to stand in it, and what it means for us.",
       "Hold the question it just asked: what does this mean where a regulator reads the transcripts?"],
-    remix: ["[Your name], [your role]. I was at the ElevenLabs Summit at Lincoln Center on November 11.",
+    remix: ["Carson Boykin. I was at the ElevenLabs Summit at Lincoln Center on November 11.",
       "Two ElevenLabs voices tell it. Eric tells my story; Daniel asks what you'd ask, and he isn't buying all of it.",
       "Three parts: how they won the room, what it felt like, and what it means for us."]}},
   {key: "room", name: "The marketing masterclass", act: 1, who: "show", beats: {live: ["venue", "quote", "ambition", "play-3"], remix: ["venue", "quote"]}, target: {live: 44, remix: 33}},
