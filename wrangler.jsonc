@@ -1,0 +1,9 @@
+// Cloudflare Workers: publish the voice-is-the-os-v2 folder as a static site.
+// The Worker's name in the Cloudflare dashboard must match "name" below.
+{
+  "name": "voice-is-the-os",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./voice-is-the-os-v2"
+  }
+}
