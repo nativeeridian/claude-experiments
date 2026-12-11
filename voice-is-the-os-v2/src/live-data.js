@@ -2,7 +2,7 @@
    "live":  the narrator plays each segment and stops; the presenter speaks in between.
    "remix": Eric (who was there) and Daniel (who wasn't) carry it; the presenter opens and closes.
    Every word the show says comes from the recap; the presenter's talking points are drafts to make their own. */
-const LIVE_URL = "https://nativeeridian.github.io/claude-experiments/voice-is-the-os-v2/";
+const LIVE_URL = "https://voice-is-the-os-cb.nativeeridian.workers.dev/";
 const LIVE_QR = /*QR*/"";
 const RMX = /*RMX*/null; // remix only: each clip's lines and who speaks when
 const LIVE_ACTS = ["", "How they won the room", "What it felt like", "What it means for us", "Takeaways"];
