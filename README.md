@@ -17,3 +17,11 @@ The same recap and case study with the same words, rebuilt as a narrated show yo
 - Live (GitHub Pages, once merged): https://nativeeridian.github.io/claude-experiments/voice-is-the-os-v2/
 - Source: `voice-is-the-os-v2/src/`. Rebuild the page with `python3 voice-is-the-os-v2/src/build.py`. Add `--site-url https://your-domain/` so the share card and canonical link point at wherever it's deployed. `voice-envelopes.json` holds each narration line's loudness envelope, measured from the files in `audio/`; the page uses it to animate the voice.
 - Cloudflare Pages: connect this repo with no build command and `voice-is-the-os-v2` as the build output directory, or upload that folder directly. `_headers` adds security and cache headers there.
+
+### Presenting it live (10 minutes)
+
+- [`remix.html`](voice-is-the-os-v2/remix.html): the talk carried by two ElevenLabs voices. Eric was there and tells it; Daniel wasn't, and pushes back. The presenter opens and closes with three takeaways.
+- [`live.html`](voice-is-the-os-v2/live.html): the same cut with one narrator, stopping at the end of each segment so the presenter can speak.
+- [`presenter.html`](voice-is-the-os-v2/presenter.html): the presenter's screen, with what's playing, talking points, timers and the run of show. Press O in the show to open it, in the same browser.
+- Keys: → or Page Down next, ← back, K pause and resume mid-sentence (a clicker's F5 does the same and won't reload the page), B black screen, End final board, 1–5 appendix tracks, F fullscreen.
+- Remix voices: `python3 voice-is-the-os-v2/tools/remix_voices.py` (ElevenLabs text-to-dialogue, reads `ELEVENLABS_API_KEY` from the environment, voices only changed clips), then `tools/remix_envelopes.py`, then rebuild. The script is `src/remix-script.json`.

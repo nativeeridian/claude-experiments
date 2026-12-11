@@ -1,0 +1,124 @@
+{
+  "about": "Voice Is the OS, the remix: Eric tells it (he was there, every first-person line is from the recap), Daniel pushes back (he wasn't). Bracketed words are emotion tags for the voice model; they are performed, not read. One clip per beat; tools/remix_voices.py voices only the clips that changed.",
+  "model": "eleven_v4",
+  "format": "mp3_44100_64",
+  "voices": {"eric": "cjVigY5qzO86Huf0OWal", "daniel": "onwK4e9ZLuTAKqWW03F9"},
+  "clips": {
+    "badge": [
+      ["eric", "[warm] Voice is the OS. A recap and case study of the ElevenLabs Summit in New York."],
+      ["daniel", "[dry] A recap. Of a product launch."],
+      ["eric", "[laughs] Stay with me."]
+    ],
+    "case": [
+      ["eric", "I went to Lincoln Center expecting a product day, and watched two things at once. A company pitching the operating layer for how we'll use software: you talk, it listens, and then it acts. And a masterclass in how to launch it."],
+      ["daniel", "[skeptical] And what does any of that mean if you work somewhere a regulator reads the transcripts?"],
+      ["eric", "[confident] That's exactly the question."]
+    ],
+    "venue": [
+      ["eric", "Start with the room. They could have rented a convention center or a hotel ballroom. Instead they held it in David Geffen Hall, the home of the New York Philharmonic."],
+      ["daniel", "[scoffs] Bit much, isn't it?"]
+    ],
+    "quote": [
+      ["eric", "Think about it. If your whole bet is voices so lifelike you forget they're synthetic..."],
+      ["daniel", "[slowly, getting it] ...you put that bet in a building engineered for sound."],
+      ["eric", "You don't tell people your voices sound real. You book the room where sound gets judged."],
+      ["daniel", "[laughs] Okay. That's good."]
+    ],
+    "ambition": [
+      ["daniel", "[thoughtful] So developer conferences happen in hotel ballrooms..."],
+      ["eric", "And launches you want people to remember happen in concert halls."]
+    ],
+    "play-3": [
+      ["eric", "And they talked to the buyer, not the builder. Plain language and outcomes, so the room could hold executives, not just engineers."],
+      ["daniel", "[impressed] Now that, I'd steal."]
+    ],
+    "live-fear": [
+      ["eric", "Anyone who has run an AI demo knows the fear. You can rehearse it all week, and it can still go off the rails in front of the room."],
+      ["daniel", "[nervous laugh] Which is why nobody sensible does it live."]
+    ],
+    "live-live": [
+      ["eric", "Mati ran it live anyway. No sizzle reel, no recording with a confident voiceover. The actual product, working in real time."],
+      ["daniel", "[leaning in] And?"],
+      ["eric", "[proud] Flawless."]
+    ],
+    "live-proof": [
+      ["eric", "Live is the only demo that proves reliability. A recording only proves editing."],
+      ["daniel", "[challenging] One flawless demo proves it worked once. On their stage."],
+      ["eric", "[laughs] Fair. So go and try it yourself."]
+    ],
+    "booths-try": [
+      ["eric", "That was the point of the floor outside the hall. Partners set up small booths with their own agents running live, and you could walk up and talk to them."],
+      ["daniel", "[intrigued] Ask it anything?"],
+      ["eric", "Anything in its scope. That turned out to be the interesting part."]
+    ],
+    "booths-banco": [
+      ["eric", "Bancolombia was showing its customer support agent. I put on the headphones, held a button to talk, and asked it about the bank. It was impressive, and honest about where it is. One of the suggested questions was: how can I send money?"],
+      ["daniel", "[curious] And?"],
+      ["eric", "It told me how. It didn't do it for me."],
+      ["daniel", "[emphatic] Good. That's the hard part. An agent that answers is a content problem. An agent that acts is a controls problem."]
+    ],
+    "booths-proof": [
+      ["eric", "A keynote creates belief."],
+      ["daniel", "[warmer] A booth creates proof."]
+    ],
+    "play-ahead": [
+      ["daniel", "[wry] Though I notice much of what they announced is still preview, or roadmap."],
+      ["eric", "[laughs] True. The story still runs ahead of the product. Great marketing buys attention. Now they have to ship into it."]
+    ],
+    "portal": [
+      ["eric", "And then there was the merch line."],
+      ["daniel", "[incredulous] You queued. For merch."],
+      ["eric", "[sheepish] Two people walk into a summit about making technology effortless..."],
+      ["daniel", "[amused] ...and fall through a century of talking machines."]
+    ],
+    "twist": [
+      ["daniel", "[dry] So the newest voice agent in the building..."],
+      ["eric", "Three spoken questions for every person."],
+      ["daniel", "...made an hour-long line."],
+      ["eric", "[laughs] Every machine in that tunnel was built to make talking easier. The newest one did."],
+      ["daniel", "[quietly] Friction doesn't disappear."],
+      ["eric", "It moves."]
+    ],
+    "ramp-ai": [
+      ["eric", "The day closed with Ramp's Eric Glyman in conversation with Mati. Not a product tour. Something harder: how a company actually captures the potential of AI."],
+      ["daniel", "[interested] Go on."]
+    ],
+    "ramp-waste": [
+      ["eric", "His idea: some AI waste is the price of AI usefulness. People need room to try the tools, burn some cycles, and learn what works."],
+      ["daniel", "[incredulous] In a bank? You want people to waste AI?"]
+    ],
+    "ramp-useful": [
+      ["eric", "You have to waste some AI to get to useful AI."],
+      ["daniel", "[exasperated] Say that to a risk committee."]
+    ],
+    "ramp-sandbox": [
+      ["eric", "[calm] I would. A sanctioned sandbox where people can experiment safely is how you get to useful. And it's far cheaper than the shadow AI that fills the gap when there isn't one."],
+      ["daniel", "[conceding] ...Fine. But the waste has to end in purpose."],
+      ["eric", "That was his point. The mistake is getting stuck there."]
+    ],
+    "cost-hidden": [
+      ["eric", "The session I've thought about most since was about scaling AI across the enterprise. Matt Yanchyshyn from AWS made a point almost nobody talks about: the hidden costs of AI. He called it the 360-degree cost."],
+      ["daniel", "[curious] Meaning what?"]
+    ],
+    "cost-demand": [
+      ["eric", "AI can take the pressure off a support queue. But what happens when demand explodes? If you automate one step, who handles the next one?"],
+      ["daniel", "[thinking] Nobody budgets for that."]
+    ],
+    "cost-moves": [
+      ["eric", "[sighs] Automation doesn't remove work."],
+      ["daniel", "[quietly] It moves it. And sometimes it multiplies it."]
+    ],
+    "cost-bank": [
+      ["eric", "[confident] If a voice agent resolves most of the routine calls, that's the win. Right?"],
+      ["daniel", "[skeptical] Is it? [pause] The calls left for people are the hardest ones. Disputes, fraud, the customer who's already upset."],
+      ["eric", "[thoughtful] And when a fraud event spikes the volume overnight..."],
+      ["daniel", "[emphatic] The agent scales instantly. The back office doesn't."],
+      ["eric", "So budget for the whole system..."],
+      ["daniel", "...not just the bot."]
+    ],
+    "board": [
+      ["daniel", "[warm] I'll admit it. I'd have queued too."],
+      ["eric", "[laughs] The full album is one scan away."]
+    ]
+  }
+}

@@ -37,7 +37,7 @@ button{font:inherit;color:inherit}
 #chead .stat small{font-size:.3em;color:var(--ink-2);letter-spacing:-.01em;text-shadow:none}
 #chead .w{display:inline-block;margin-right:.26em}
 #chead.title{top:calc(env(safe-area-inset-top,0px) + 11vh);bottom:auto}
-#chead.title .h{font:400 clamp(44px,7.8vw,150px)/.95 var(--display);letter-spacing:-.05em;
+#chead.title .h{max-width:min(1700px,96vw);font:400 clamp(44px,7.8vw,150px)/.95 var(--display);letter-spacing:-.05em;
   text-shadow:calc(var(--mr) * -2.5px) calc(var(--mr) * -1px) 0 rgba(44,198,228,.85),calc(var(--mr) * 2.5px) calc(var(--mr) * 1px) 0 rgba(255,84,92,.85)}
 #chead.title .h b{font-weight:600;color:var(--gold)}
 #chead.title .sub{color:var(--ink)}
@@ -267,6 +267,47 @@ button{font:inherit;color:inherit}
 .sh.sleeve .foot span{font:600 15px/1.3 var(--body);color:#3a3550}
 .sh.sleeve button{appearance:none;border:2.5px solid #0b0d1c;background:#ffbd2e;color:#0b0d1c;border-radius:999px;padding:12px 20px;font:700 17px/1 var(--body);cursor:pointer;box-shadow:3px 3px 0 #0b0d1c;white-space:nowrap}
 .sh.sleeve button:hover,.sh.sleeve button:focus-visible{background:#ff6748;outline:none}
+/* live: the pinned prints that develop into the real photo, the close, the chapter strip, the on-air sign */
+.sh.photo.real{background:#fbfaf6;box-shadow:0 26px 44px -14px rgba(0,0,0,.62),0 0 0 1px rgba(11,13,28,.14),calc(var(--pl) * -.6) calc(var(--pl) * -.3) 0 rgba(44,198,228,.5),calc(var(--pl) * .6) calc(var(--pl) * .3) 0 rgba(255,84,92,.5)}
+.sh.photo.real .pic{position:relative;width:100%;height:calc(100% - 46px);overflow:hidden;background:#1b1f3c}
+.sh.photo.real .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sh.photo.real .pic .col{opacity:0;transition:opacity 1.2s ease .55s}
+.sh.photo.real.dev .pic .col{opacity:1}
+#sheets.print .sh.photo.real .pic .col{display:none}
+.sh.photo.real .pin{position:absolute;left:50%;top:-15px;width:30px;height:30px;margin-left:-15px;border-radius:50%;z-index:3;background:radial-gradient(circle at 34% 30%,#ffb4a3 0 14%,#ff6748 34%,#b8321c 78%,#7d1f10 100%);box-shadow:0 7px 9px -2px rgba(0,0,0,.55),inset 0 -2px 3px rgba(0,0,0,.25);opacity:0;transform:translateY(-26px) scale(1.5);transition:opacity .2s ease .1s,transform .38s cubic-bezier(.3,1.7,.5,1) .1s}
+.sh.photo.real.dev .pin{opacity:1;transform:none}
+.sh.photo.real .stamp{position:absolute;right:5%;bottom:60px;z-index:2;transform:rotate(-7deg) scale(1.7);opacity:0;border:3px solid #e0482c;color:#e0482c;background:rgba(251,250,246,.86);font:800 15px/1 var(--body);letter-spacing:.2em;padding:8px 11px 7px;border-radius:3px;transition:opacity .12s ease 1.5s,transform .22s cubic-bezier(.4,1.8,.6,1) 1.5s}
+.sh.photo.real.dev .stamp{opacity:1;transform:rotate(-7deg)}
+.sh.card.take.close{border-radius:12px}
+.sh.card.take p{margin:10px 0 0;font:500 21px/1.35 var(--body);color:#3a3550}
+.sh.take svg .dash{stroke-dasharray:7 8}
+.sh.card.qrc{border-radius:12px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 28px}
+.sh.qrc .qr{width:300px;height:300px;margin:18px 0 12px;padding:14px;background:#fff;border:2px solid #0b0d1c}
+.sh.qrc .qr svg{display:block;width:100%;height:100%}
+.sh.qrc .qr svg path{stroke:#0b0d1c}
+.sh.qrc b{font:600 30px/1.1 var(--display);letter-spacing:-.02em}
+.sh.qrc p{margin:8px 0 0;font:400 19px/1.2 var(--lcdf);color:#e0482c;letter-spacing:.02em;word-break:break-all}
+body.live #pill,body.live #vchip{display:none}
+body.live #chead .go{display:none}
+#chap{position:absolute;top:calc(env(safe-area-inset-top,0px) + 18px);right:max(20px,env(safe-area-inset-right,0px));z-index:4;display:none;align-items:center;gap:6px;pointer-events:none;font:600 12px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:#aeb4dc;transition:opacity .5s}
+body.live #chap{display:flex}
+#chap.off{opacity:0}
+#chap i{width:20px;height:5px;background:rgba(215,220,251,.22)}
+#chap i.on{background:#ffbd2e}
+#chap .a{margin-left:8px}
+#chap .s{color:#f4f0e6;font-weight:600}
+#chap .s:not(:empty):before{content:"·";margin:0 8px;color:#aeb4dc}
+body.live.closing #scrim{opacity:.15}
+@media (max-aspect-ratio:1/1){body.live.closing #chead{display:none}}
+#mics{position:absolute;left:max(20px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:4;display:none;align-items:center;gap:8px;pointer-events:none;opacity:0;transition:opacity .5s}
+body.remix #mics{display:flex}
+#mics.on{opacity:1}
+#mics span{font:600 11px/1 var(--body);letter-spacing:.2em;color:#aeb4dc;margin-right:4px}
+#mics b{font:700 13px/1 var(--body);letter-spacing:.16em;padding:8px 11px 7px;border:1.5px solid rgba(215,220,251,.32);color:#aeb4dc;transition:background .12s,color .12s,border-color .12s,box-shadow .12s}
+#mics b.on{color:#0b0d1c;box-shadow:-2px -1px 0 rgba(44,198,228,.85),2px 1px 0 rgba(255,84,92,.85)}
+#mics b.on[data-v=eric]{background:#ffbd2e;border-color:#ffbd2e}
+#mics b.on[data-v=daniel]{background:#2cc6e4;border-color:#2cc6e4}
+@media (max-width:700px){#chap{font-size:10px;letter-spacing:.12em}#chap .s{display:none}#mics{bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}}
 .sh.card.prob{border-top:22px solid #2cc6e4}
 .sh.card.prob.ctl{border-top-color:#ff6748}
 .sh.card.prob h5{font-size:40px;margin-top:16px}
@@ -327,6 +368,8 @@ button{font:inherit;color:inherit}
     <button class="chip" type="button" id="helpbtn" aria-label="Keys and help">?</button>
   </div>
   <div id="bal" aria-live="polite"><p id="balt"></p><svg viewBox="0 0 66 56" aria-hidden="true"><path d="M28 0 L3 53 L60 0" fill="#f4f0e6" stroke="#0b0d1c" stroke-width="2.6" stroke-linejoin="round"/><path d="M26 -3 L62 -3" stroke="#f4f0e6" stroke-width="5"/></svg></div>
+  <div id="chap" aria-hidden="true"><i></i><i></i><i></i><span class="a"></span><b class="s"></b></div>
+  <div id="mics" aria-hidden="true"><span>ON MIC</span><b data-v="eric">ERIC</b><b data-v="daniel">DANIEL</b></div>
   <div id="lcd" aria-hidden="true"><div><span>YEAR</span><b id="lyr">2026</b></div><div><span>IN LINE</span><b id="lcl">0:00:00</b></div></div>
   <div id="cap" aria-live="polite"></div>
   <div class="sheet" id="notes" hidden><h3>Speaker notes</h3><div id="notesb"></div></div>

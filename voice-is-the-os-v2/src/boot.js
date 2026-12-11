@@ -10,11 +10,12 @@ function go(i, force){
   G.delayedCall(d, done);
   setHead(i); paintUI();
   try { history.replaceState(null, "", "#" + BEATS[i].id); } catch (e) {}
+  if (LIVE) liveOnBeat(i);
   narrate(BEATS[i], BEATS[i].lag ? Math.max(0, d - 0.7) : 0);
 }
 function done(){ busy = false; G.globalTimeline.timeScale(1); if (pending !== null){ const p = pending; pending = null; if (p !== cur){ go(p); return; } } balloonShow(); }
-function next(){ const base = pending !== null ? pending : cur; if (base < BEATS.length - 1) go(base + 1); }
-function prev(){ const base = pending !== null ? pending : cur; if (base > 0) go(base - 1); }
+function next(){ const base = pending !== null ? pending : cur; if (LIVE){ const j = liveNext(base); if (j != null) go(j); return; } if (base < BEATS.length - 1) go(base + 1); }
+function prev(){ const base = pending !== null ? pending : cur; if (LIVE){ const j = livePrev(base); if (j != null) go(j); return; } if (base > 0) go(base - 1); }
 /* ═════════ player: the pill, the drawer, narrator covers ═════════ */
 (function(){
   const dt = $("#dtracks");
@@ -35,7 +36,7 @@ function prev(){ const base = pending !== null ? pending : cur; if (base > 0) go
   const sets = $("#dsets");
   [["music", "Music"], ["fx", "Sound effects"], ["mode", "Narration"], ["speed", "Speed"], ["captions", "Captions"], ["motion", "Motion"], ["notes", "Speaker notes"], ["full", "Fullscreen"]].forEach(s => { const b = el("button", "opt"); b.type = "button"; b.dataset.act = s[0]; b.appendChild(el("span", "", s[1])); b.appendChild(el("b", "val")); b.addEventListener("click", e => { e.stopPropagation(); act(s[0]); }); sets.appendChild(b); });
 })();
-function setVoice(i){ S.voice = i; store.set("pp-voice", vk()); toast("NARRATOR · " + VOICES[i].n.toUpperCase()); if (started && BEATS[cur].lines.length && MODES[S.mode] !== "OFF") narrate(BEATS[cur]); paintUI(); }
+function setVoice(i){ S.voice = i; store.set("pp-voice", vk()); if (LIVE) livePreload(); toast("NARRATOR · " + VOICES[i].n.toUpperCase()); if (started && BEATS[cur].lines.length && MODES[S.mode] !== "OFF") narrate(BEATS[cur]); paintUI(); }
 function setPlaying(on){
   S.playing = on; $("#app").classList.toggle("playing", on);
   $("#pp").innerHTML = on ? '<path d="M3.5 2.5h3.2v11H3.5zM9.3 2.5h3.2v11H9.3z"/>' : '<path d="M4 2.5v11l9.5-5.5z"/>';
@@ -74,7 +75,7 @@ const ACT = {
   notes(){ const n = $("#notes"); n.hidden = !n.hidden; },
   full(){ try { if (!document.fullscreenElement){ const r = document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => toast("FULLSCREEN ISN'T AVAILABLE HERE")); } else document.exitFullscreen(); } catch (e) { toast("FULLSCREEN ISN'T AVAILABLE HERE"); } },
   help(){ const h = $("#help"); h.hidden = !h.hidden; },
-  black(){ const b = $("#black"); b.hidden = !b.hidden; }
+  black(){ const b = $("#black"); b.hidden = !b.hidden; if (LIVE) liveSend(); }
 };
 function act(n){ ACT[n](); paintUI(); }
 function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 1700); }
@@ -99,12 +100,13 @@ $("#app").addEventListener("click", () => { started = true; next(); });
 document.addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
+  if (LIVE && (k === "F5" || (k === "Escape" && LV.paused))){ e.preventDefault(); livePause(); return; }
   if (k === "ArrowRight" || k === "ArrowDown" || k === "PageDown" || k === " " || k === "Enter"){ e.preventDefault(); started = true; next(); }
   else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp" || k === "Backspace"){ e.preventDefault(); prev(); }
   else if (k === "Home"){ e.preventDefault(); go(0); }
   else if (k === "u" || k === "U") act("music");
   else if (k === "s" || k === "S") act("fx");
-  else if (k === "k" || k === "K") setPlaying(!S.playing);
+  else if (k === "k" || k === "K"){ if (LIVE) livePause(); else setPlaying(!S.playing); }
   else if (k === "v" || k === "V") setVoice((S.voice + 1) % VOICES.length);
   else if (k === "n" || k === "N") act("mode");
   else if (k === "c" || k === "C") act("captions");
@@ -113,6 +115,7 @@ document.addEventListener("keydown", e => {
   else if (k === "f" || k === "F") act("full");
   else if (k === "b" || k === "B" || k === ".") act("black");
   else if (k === "?") act("help");
+  else if (LIVE && liveKey(e)) e.preventDefault();
   else if (k === "Escape"){ $("#help").hidden = true; $("#notes").hidden = true; $("#black").hidden = true; $("#drawer").classList.remove("open"); }
 });
 let wheelAcc = 0, wheelLock = 0;
@@ -135,7 +138,7 @@ function frame(now){
   camUpdate(T, dt);
   sheetsUpdate();
   render(T, dt, drawPuck);
-  audioUpdate();
+  audioUpdate(); if (LIVE) liveFrame();
   const p = cur === 0 ? 0 : cur === BEATS.length - 1 ? 1 : !BEATS[cur].lines.length && !trackSecs() ? 0 : clamp(elapsed() / Math.max(1, trackSecs()), 0, 1);
   $("#pfill").style.width = (p * 100) + "%"; $("#pknob").style.left = (p * 100) + "%"; $("#pknob").style.setProperty("--lv", VX.e.toFixed(3));
   frames++; if (dt > 0.026) slow++;
@@ -145,12 +148,13 @@ function frame(now){
 window.__pp = { R, W, S, VX, CB, AU, PK, TG, BAL, WM, SH, SCN, T0, BEATS, HS };
 function boot(){
   resize();
-  buildWorld(); buildWormhole(); buildIntro(); buildScenes(); buildLiner();
+  buildWorld(); buildWormhole(); buildIntro(); buildScenes(); buildLiner(); if (LIVE) liveBuild();
   const hi = BI[(location.hash || "").slice(1)];
   if (hi > 0){ started = true; cur = hi; }
   enter(cur, cur, {instant: true});
   setHead(cur); paintUI(); balloonShow();
   if (cur > 0) narrate(BEATS[cur]);
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches && !store.get("pp-motion")) setTimeout(() => toast("THIS DEVICE ASKS FOR LESS MOTION · PRESS M FOR CALM"), 900);
+  if (LIVE) liveStart();
+  else if (window.matchMedia("(prefers-reduced-motion: reduce)").matches && !store.get("pp-motion")) setTimeout(() => toast("THIS DEVICE ASKS FOR LESS MOTION · PRESS M FOR CALM"), 900);
   requestAnimationFrame(frame);
 }

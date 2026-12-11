@@ -9,7 +9,7 @@ const TRACKS = {
 const MUSIC = ["glass", "pulse", "off"];
 const SFXG = {whoosh: 0.2, whoosh2: 0.3, land: 0.55, snap: 0.45, riser: 0.11, glitch: 0.24, lights: 0.2, tick: 0.28, tune: 0.26, fall: 0.15};
 const AU = {ctx: null, master: null, duck: null, fx: null, bus: null, bufs: {}, loading: {}, timer: 0, token: null, srcs: [], lastDuck: -1,
-  track: MUSIC.indexOf(store.get("pp-music")) >= 0 ? store.get("pp-music") : "glass", fxOn: store.get("pp-sfx") !== "off"};
+  track: LIVE ? "pulse" : MUSIC.indexOf(store.get("pp-music")) >= 0 ? store.get("pp-music") : "glass", fxOn: store.get("pp-sfx") !== "off"};
 function audioInit(){
   if (AU.ctx){ if (AU.ctx.state === "suspended") AU.ctx.resume(); return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
@@ -23,7 +23,7 @@ function audioInit(){
 }
 function load(url){
   if (AU.loading[url]) return AU.loading[url];
-  return (AU.loading[url] = fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer(); })
+  return (AU.loading[url] = (LPRE[url] ? Promise.resolve(LPRE[url].slice(0)) : fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.arrayBuffer(); }))
     .then(b => new Promise((res, rej) => AU.ctx.decodeAudioData(b, res, rej))));
 }
 function stopMusic(fade){
@@ -59,7 +59,7 @@ function startMusic(k){
   }, () => toast("MUSIC COULDN'T LOAD"));
 }
 function setMusic(k){
-  AU.track = k; store.set("pp-music", k);
+  AU.track = k; if (!LIVE) store.set("pp-music", k);
   if (AU.ctx) startMusic(k);
   toast(k === "off" ? "MUSIC · OFF" : "MUSIC · " + TRACKS[k].name + (AU.ctx ? "" : " · CLICK TO START SOUND"));
   paintUI();
@@ -77,7 +77,7 @@ function sfx(name, gain, delay, rate){
 function audioUpdate(){
   if (!AU.ctx || !AU.duck) return;
   const speaking = !!playing && !aud.paused, live = MODES[S.mode] === "OFF", open = cur === 0 || BEATS[cur].open;
-  const base = speaking ? 0.085 * (1 - 0.3 * VX.e) : open ? 0.24 : live ? 0.1 : 0.17;
+  const base = speaking ? 0.085 * (1 - 0.3 * VX.e) : LIVE ? (cur === 0 ? 0.24 : 0.05) : open ? 0.24 : live ? 0.1 : 0.17;
   const tgt = Math.max(0.0001, base);
   if (Math.abs(tgt - AU.lastDuck) > 0.003){ AU.duck.gain.setTargetAtTime(tgt, AU.ctx.currentTime, speaking ? 0.15 : 0.7); AU.lastDuck = tgt; }
 }

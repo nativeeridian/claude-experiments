@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0b0d1c">
+<meta name="description" content="A recap and marketing case study of the ElevenLabs Summit in New York (11.11.2026), read through a financial-services lens. Part album, part field notes.">
+<meta name="author" content="Carson Boykin">
+<link rel="canonical" href="https://nativeeridian.github.io/claude-experiments/voice-is-the-os-v2/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d1c'/%3E%3Crect x='7' y='6' width='3' height='20' fill='%23d7dcfb'/%3E%3Crect x='11' y='6' width='3' height='20' fill='%235d76ff'/%3E%3Crect x='15' y='6' width='3' height='20' fill='%232cc6e4'/%3E%3Crect x='19' y='6' width='3' height='20' fill='%23ff6748'/%3E%3Crect x='23' y='6' width='3' height='20' fill='%23ffbd2e'/%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Voice Is the OS">
+<meta property="og:title" content="Voice Is the OS: ElevenLabs Summit NYC, recap + case study">
+<meta property="og:description" content="A recap and marketing case study of the ElevenLabs Summit in New York (11.11.2026), read through a financial-services lens. Part album, part field notes.">
+<meta property="og:url" content="https://nativeeridian.github.io/claude-experiments/voice-is-the-os-v2/">
+<meta property="og:image" content="https://nativeeridian.github.io/claude-experiments/voice-is-the-os-v2/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Voice is the OS. A recap of the ElevenLabs Summit, New York, November 11, 2026, over printed ribbons and a setting sun.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Voice Is the OS">
+<meta name="twitter:description" content="A recap and marketing case study of the ElevenLabs Summit in New York (11.11.2026), read through a financial-services lens. Part album, part field notes.">
+<meta name="twitter:image" content="https://nativeeridian.github.io/claude-experiments/voice-is-the-os-v2/share-card.jpg">
+<title>Presenter · Voice Is the OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Unbounded:wght@400;500;600&family=VT323&display=swap">
+<style>
+/* The presenter's screen: what's playing, what to say, how the time is going. Built to be read at a glance from a lectern. */
+:root{--ink0:#0b0d1c;--ink1:#11142c;--ink2:#191d3e;--line:rgba(215,220,251,.14);--txt:#f4f0e6;--dim:#aeb4dc;--gold:#ffbd2e;--cyan:#2cc6e4;--coral:#ff6748;--lilac:#d7dcfb;--ok:#5fd38d;
+  --body:"Instrument Sans",system-ui,sans-serif;--display:"Unbounded","Instrument Sans",sans-serif;--lcd:"VT323",ui-monospace,monospace}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink0);color:var(--txt);font-family:var(--body)}
+body{display:grid;grid-template-rows:auto 1fr auto;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{font:600 13px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.brand b{color:var(--gold);font-weight:700}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font:600 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px 6px;border:1px solid var(--line);border-radius:999px;color:var(--dim)}
+.pill.ok{color:var(--ink0);background:var(--ok);border-color:var(--ok)}
+.pill.warn{color:var(--ink0);background:var(--gold);border-color:var(--gold)}
+.pill.bad{color:#fff;background:#c2341d;border-color:#c2341d}
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:0;min-height:0}
+.now{padding:26px 32px;overflow:auto;border-right:1px solid var(--line)}
+.who{display:inline-block;font:700 13px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;padding:8px 11px 7px;background:var(--lilac);color:var(--ink0)}
+.who.you{background:var(--gold)}.who.wait{background:var(--coral)}.who.cover,.who.apx{background:transparent;color:var(--dim);border:1.5px solid var(--line)}
+.act{margin-top:16px;font:600 12px/1 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+h1{margin:8px 0 18px;font:500 34px/1.12 var(--display);letter-spacing:-.02em}
+.body{font:500 26px/1.42 var(--body);max-width:62ch}
+.body ul{margin:0;padding:0;list-style:none}
+.body li{padding:12px 0 12px 30px;position:relative;border-top:1px solid var(--line)}
+.body li:before{content:"";position:absolute;left:2px;top:25px;width:12px;height:12px;background:var(--gold);transform:rotate(45deg)}
+.body p{margin:0 0 14px}
+.body .hint{font-size:17px;color:var(--dim);margin-top:18px}
+.say{display:grid;grid-template-columns:96px 1fr;gap:4px 14px;font-size:22px;line-height:1.38}
+.say .s{font:700 12px/2.4 var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.say .t{color:var(--dim);transition:color .2s}
+.say .on{color:var(--txt)}
+.say .s.on.eric{color:var(--gold)}.say .s.on.daniel{color:var(--cyan)}
+.check{list-style:none;margin:6px 0 0;padding:0;font-size:19px;line-height:1.5;color:var(--dim)}
+.check li{padding:6px 0}
+.check b{color:var(--txt)}
+aside{padding:22px;display:flex;flex-direction:column;gap:18px;overflow:auto}
+.clock{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.clock div{background:var(--ink1);border:1px solid var(--line);padding:12px 14px}
+.clock small,.next small{display:block;font:600 11px/1 var(--body);letter-spacing:.18em;color:var(--dim)}
+.clock b{display:block;font:400 52px/1 var(--lcd);margin-top:6px}
+.clock span{font-size:13px;color:var(--dim)}
+.clock .over b{color:var(--gold)}.clock .late b{color:var(--coral)}
+.clock .drift{grid-column:1/3;font-size:14px;color:var(--dim);padding:0 2px;background:none;border:0}
+.clock .bar{grid-column:1/3;height:6px;padding:0;border:0;background:var(--ink2)}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.bar.over i{background:var(--gold)}.bar.late i{background:var(--coral)}
+.next{background:var(--ink1);border:1px solid var(--line);padding:12px 14px}
+.next div{font:600 19px/1.25 var(--body);margin-top:8px}
+.next p{margin:6px 0 0;font-size:14px;color:var(--dim)}
+#run{list-style:none;margin:0;padding:0;font-size:14px}
+#run li{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:baseline;padding:7px 8px;border-top:1px solid var(--line);cursor:pointer;color:var(--dim)}
+#run li:hover{background:var(--ink1)}
+#run li.cur{background:var(--ink2);color:var(--txt)}
+#run li.done{opacity:.55}
+#run li i{font-style:normal;font:400 17px/1 var(--lcd)}
+#run li em{font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+#run li em.you{color:var(--gold)}
+footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--line)}
+button{appearance:none;font:600 15px/1 var(--body);color:var(--txt);background:var(--ink2);border:1px solid var(--line);padding:12px 16px;border-radius:8px;cursor:pointer}
+button:hover,button:focus-visible{border-color:var(--lilac);outline:none}
+button.big{background:var(--gold);color:var(--ink0);border-color:var(--gold);padding:14px 26px;font-size:17px}
+button.on{background:var(--coral);border-color:var(--coral);color:var(--ink0)}
+.apx{margin-left:auto;font:600 11px/1 var(--body);letter-spacing:.18em;color:var(--dim)}
+#apx{display:flex;gap:6px;flex-wrap:wrap}
+#apx button{font-size:13px;padding:9px 11px}
+#apx button.cur{border-color:var(--gold);color:var(--gold)}
+.open{display:flex;gap:10px;margin-top:18px}
+@media (max-width:900px){main{grid-template-columns:1fr}.now{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Voice Is the OS · <b id="cut">Live</b> · presenter</div>
+  <div class="pills"><span class="pill" id="link">Looking for the show…</span><span class="pill" id="ready">Loading</span><span class="pill" id="snd">Sound</span><span class="pill" id="nar"></span></div>
+</header>
+<main>
+  <section class="now" aria-live="polite">
+    <span class="who cover" id="who">Waiting</span>
+    <div class="act" id="act"></div>
+    <h1 id="segname">Open the show window</h1>
+    <div class="body" id="body"></div>
+  </section>
+  <aside>
+    <div class="clock">
+      <div id="tbox"><small>TALK</small><b id="tt">0:00</b><span id="tplan"></span></div>
+      <div id="sbox"><small>THIS PART</small><b id="st">0:00</b><span id="splan"></span></div>
+      <div class="bar" id="sbar"><i></i></div>
+      <div class="drift" id="drift"></div>
+    </div>
+    <div class="next"><small>NEXT</small><div id="nextname">—</div><p id="nextwho"></p></div>
+    <ol id="run"></ol>
+  </aside>
+</main>
+<footer>
+  <button type="button" id="bprev">◀ Back</button>
+  <button type="button" class="big" id="bnext">Next ▶</button>
+  <button type="button" id="bblack">Black screen</button>
+  <button type="button" id="bpause">Pause</button>
+  <button type="button" id="bsound">Sound check</button>
+  <button type="button" id="bend">End card</button>
+  <button type="button" id="breset">Reset</button>
+  <span class="apx">APPENDIX</span><span id="apx"></span>
+</footer>
+<script>
+(function(){
+/* ═════════ the presenter's screen ═════════
+   Follows the show window (live.html or remix.html, same site, same browser) over a BroadcastChannel,
+   and drives it: the clicker works in either window. Everything here is text set with textContent. */
+const $ = s => document.querySelector(s);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const mmss = s => (s < 0 ? "-" : "") + Math.floor(Math.abs(s) / 60) + ":" + String(Math.floor(Math.abs(s) % 60)).padStart(2, "0");
+const strip = t => t.replace(/\[[^\]]*\]\s*/g, "");
+let I = null, St = null, lastSeen = 0, chan = null;
+try { chan = new BroadcastChannel("voice-is-the-os-live"); } catch (e) {}
+const send = (c, o) => { if (chan) chan.postMessage(Object.assign({t: "cmd", c}, o || {})); };
+const plan = () => I ? I.segs.reduce((a, s) => a + (s.target || 0), 0) : 0;
+const planBefore = k => I ? I.segs.slice(0, k).reduce((a, s) => a + (s.target || 0), 0) : 0;
+
+function clear(n){ while (n.firstChild) n.removeChild(n.firstChild); }
+function bullets(list){ const ul = el("ul"); (list || []).forEach(x => ul.appendChild(el("li", "", x))); return ul; }
+
+function renderInit(){
+  $("#cut").textContent = I.cut === "remix" ? "Remix" : "Live";
+  document.title = "Presenter · " + (I.cut === "remix" ? "Remix" : "Live");
+  const run = $("#run"); clear(run);
+  I.segs.forEach((s, k) => {
+    const li = el("li"); li.dataset.k = k;
+    li.appendChild(el("i", "", String(k + 1).padStart(2, "0")));
+    const n = el("span", "", s.name); li.appendChild(n);
+    const w = el("em", s.who === "you" ? "you" : "", (s.who === "you" ? "you " : "show ") + mmss(s.target || 0)); li.appendChild(w);
+    li.addEventListener("click", () => jumpSeg(k));
+    run.appendChild(li);
+  });
+  const ap = $("#apx"); clear(ap);
+  I.apx.forEach((name, k) => { const b = el("button", "", (k + 1) + " · " + name.split(":")[0]); b.type = "button"; b.title = name; b.addEventListener("click", () => send("apx", {k})); ap.appendChild(b); });
+  $("#tplan").textContent = "plan " + mmss(plan());
+}
+// a segment with no beats of its own is the hold at the end of the one before it
+function jumpSeg(k){
+  const s = I.segs[k];
+  if (s.beats) return send("go", {id: s.beats[0]});
+  const prev = I.segs[k - 1]; if (prev && prev.beats) send("go", {id: prev.beats[prev.beats.length - 1]});
+}
+function render(){
+  if (!I || !St) return;
+  const seg = St.seg >= 0 ? I.segs[St.seg] : null, beat = I.beats[St.cur] || {};
+  const who = $("#who"), body = $("#body"); clear(body);
+  const phase = St.phase;
+  who.className = "who " + (phase === "show" ? "" : phase === "you" || phase === "end" ? "you" : phase === "wait" ? "wait" : phase);
+  who.textContent = {cover: "On the cover", show: "Show is playing", you: "Your turn", end: "Your turn · last card", wait: "Click when ready", apx: "Appendix"}[phase] || phase;
+  if (St.paused){ who.className = "who you"; who.textContent = "Paused · you have the floor"; }
+  $("#act").textContent = seg ? (I.acts[seg.act] || "") : phase === "apx" ? "Appendix" : "";
+  $("#segname").textContent = phase === "apx" ? I.apx[St.apx] : seg ? seg.name : phase === "cover" ? "Voice Is the OS" : "";
+  if (phase === "cover"){
+    body.appendChild(el("p", "", "Ready when you are. Next, the clicker or → starts the show."));
+    const c = el("ul", "check");
+    [["Sound", " Click the show screen once (or press F there for fullscreen). The Sound pill turns green."], ["Files", " Wait for READY at the top. After that the talk runs without Wi-Fi."], ["Screens", " Show window fullscreen on the projector, this window on your laptop."], ["Check", " Sound check plays the first line on the room speakers."]]
+      .forEach(x => { const li = el("li"); li.appendChild(el("b", "", x[0])); li.appendChild(document.createTextNode(x[1])); c.appendChild(li); });
+    body.appendChild(c);
+  } else if (phase === "you" || phase === "end"){
+    const notes = seg && seg.notes ? (Array.isArray(seg.notes) ? seg.notes : seg.notes[St.id] || []) : [];
+    body.appendChild(bullets(notes));
+    if (seg && seg.beats && St.phase === "you" && St.id !== "board"){ const i = seg.beats.indexOf(St.id); if (i >= 0 && i < seg.beats.length - 1) body.appendChild(el("p", "hint", "Next click shows " + (seg.beats[i + 1] === "board" ? "the QR code and the crew photos." : "the next takeaway."))); }
+    if (St.id === "board") body.appendChild(el("p", "hint", "This is the end of the talk. Appendix tracks (below) are there for questions."));
+  } else if (phase === "wait"){
+    const nx = I.segs[St.seg + 1];
+    body.appendChild(el("p", "", "The segment has finished. Click when you're ready" + (nx ? " for " + nx.name + "." : ".")));
+  } else {
+    if (St.paused) body.appendChild(el("p", "", "Paused mid-line. Pause (or K) again picks up from the same word."));
+    // the show is playing: the words on air right now
+    const id = St.line || (beat.lines || [])[0];
+    if (id && id.startsWith("rx-") && I.rmx){
+      const clip = I.rmx[id.slice(3)] || [], g = el("div", "say");
+      clip.forEach((l, j) => { const on = j === St.utt; g.appendChild(el("span", "s " + l[0] + (on ? " on" : ""), l[0])); g.appendChild(el("span", "t" + (on ? " on" : ""), strip(l[1]))); });
+      body.appendChild(g);
+    } else if (id && I.lines[id]) body.appendChild(el("p", "", I.lines[id]));
+    body.appendChild(el("p", "hint", phase === "apx" ? "Back returns to the end card from a track's first beat. End jumps there." : "Let it play. It moves on by itself" + (beat.hold ? " and stops at the end of this segment." : ".")));
+  }
+  // next up
+  let nx = null;
+  if (phase === "you" && seg && !seg.beats) nx = I.segs[St.seg + 1];
+  else if (seg){ const i = seg.beats ? seg.beats.indexOf(St.id) : -1;
+    if (i >= 0 && i < seg.beats.length - 1) nx = seg.key === "close" ? {name: seg.beats[i + 1] === "board" ? "The QR code and the crew photos" : "The next takeaway", who: "you"} : {name: seg.name + ", continued", who: seg.who};
+    else nx = I.segs[St.seg + 1]; }
+  else if (phase === "cover") nx = I.segs[0];
+  $("#nextname").textContent = nx ? nx.name : "End of the talk";
+  $("#nextwho").textContent = nx ? (nx.who === "you" ? "You speak" : "Show plays") + (nx.target ? " · about " + mmss(nx.target) : "") : "";
+  $$("#run li").forEach(li => { const k = +li.dataset.k; li.classList.toggle("cur", k === St.seg); li.classList.toggle("done", St.seg >= 0 && k < St.seg); if (k === St.seg) li.scrollIntoView({block: "nearest"}); });
+  $$("#apx button").forEach((b, k) => b.classList.toggle("cur", k === St.apx));
+  // status pills
+  const r = St.ready || [0, 0], rd = $("#ready");
+  rd.textContent = r[1] && r[0] >= r[1] ? (St.miss ? "Ready · " + St.miss + " missing" : "Ready") : "Loading " + r[0] + "/" + r[1];
+  rd.className = "pill " + (r[1] && r[0] >= r[1] ? (St.miss ? "bad" : "ok") : "warn");
+  const sd = $("#snd"); sd.textContent = St.sound ? "Sound on" : "Sound off · click the show"; sd.className = "pill " + (St.sound ? "ok" : "warn");
+  $("#nar").textContent = I.cut === "remix" ? "Eric + Daniel" : "Narrator · " + St.voice;
+  $("#bblack").classList.toggle("on", !!St.black); $("#bpause").classList.toggle("on", !!St.paused); $("#bpause").textContent = St.paused ? "Resume" : "Pause";
+  tick();
+}
+function tick(){
+  const lk = $("#link"), live = Date.now() - lastSeen < 4000;
+  lk.textContent = !St ? "Looking for the show…" : live ? "Connected" : "Show window not responding"; lk.className = "pill " + (!St ? "warn" : live ? "ok" : "bad");
+  if (!I || !St) return;
+  const now = Date.now(), seg = St.seg >= 0 ? I.segs[St.seg] : null;
+  const tt = St.t0 ? (now - St.t0) / 1000 : 0, st = St.segT0 && seg ? (now - St.segT0) / 1000 : 0, tg = seg ? seg.target || 0 : 0;
+  $("#tt").textContent = mmss(tt); $("#st").textContent = mmss(st);
+  $("#splan").textContent = tg ? "about " + mmss(tg) : "";
+  const over = tg && st > tg, late = tg && st > tg + 15;
+  $("#sbox").className = late ? "late" : over ? "over" : ""; $("#sbar").className = "bar" + (late ? " late" : over ? " over" : "");
+  $("#sbar i").style.width = (tg ? Math.min(100, st / tg * 100) : 0) + "%";
+  $("#tbox").className = St.t0 && tt > plan() ? "late" : "";
+  if (St.t0 && seg){
+    const d = Math.round((St.segT0 - St.t0) / 1000 + Math.max(st, 0) - planBefore(St.seg) - Math.min(st, tg));
+    $("#drift").textContent = Math.abs(d) < 5 ? "On time" : mmss(Math.abs(d)) + (d > 0 ? " behind plan" : " ahead of plan");
+  } else $("#drift").textContent = "";
+}
+const $$ = s => Array.from(document.querySelectorAll(s));
+if (chan) chan.onmessage = e => {
+  const m = e.data; if (!m) return;
+  if (m.t === "init"){ I = m; renderInit(); render(); }
+  else if (m.t === "state"){ lastSeen = Date.now(); const first = !St; St = m; if (!I) send("hello"); else render(); if (first) render(); }
+};
+send("hello");
+setInterval(() => { tick(); if (!St || Date.now() - lastSeen > 4000) send("hello"); }, 500);
+setInterval(() => { if (!St){ const b = $("#body"); if (!b.firstChild){ b.appendChild(el("p", "", "Open the show in another window of this browser, from the same site:")); const o = el("div", "open"); [["Remix", "remix.html"], ["Live", "live.html"]].forEach(x => { const btn = el("button", "", "Open the " + x[0].toLowerCase() + " show"); btn.type = "button"; btn.addEventListener("click", () => window.open(x[1], "voice-is-the-os-show")); o.appendChild(btn); }); b.appendChild(o); } } }, 1500);
+$("#bnext").addEventListener("click", () => send("next"));
+$("#bprev").addEventListener("click", () => send("prev"));
+$("#bblack").addEventListener("click", () => send("black"));
+$("#bpause").addEventListener("click", () => send("pause"));
+$("#bsound").addEventListener("click", () => send("sound"));
+$("#bend").addEventListener("click", () => send("end"));
+$("#breset").addEventListener("click", () => { if (confirm("Back to the cover and reset the timers?")) send("reset"); });
+window.addEventListener("keydown", e => {
+  const k = e.key;
+  if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].indexOf(k) >= 0){ e.preventDefault(); send("next"); }
+  else if (["ArrowLeft", "ArrowUp", "PageUp", "Backspace"].indexOf(k) >= 0){ e.preventDefault(); send("prev"); }
+  else if (k === "b" || k === "B" || k === ".") send("black");
+  else if (k === "k" || k === "K") send("pause");
+  else if (k === "End") send("end");
+  else if (k >= "1" && k <= "5") send("apx", {k: +k - 1});
+});
+})();
+</script>
+</body>
+</html>

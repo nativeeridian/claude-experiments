@@ -17,12 +17,15 @@ const mixc = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a
 
 const VOICES = [{k: "chris", n: "Chris", note: "Down-to-earth"}, {k: "matilda", n: "Matilda", note: "Knowledgeable, upbeat"}, {k: "wildlife", n: "Wildlife Narrator", note: "Original character voice"}];
 const ENV = /*ENV*/null;
+// the live cut for a room is built from these same files with this switched on (build.py makes live.html)
+const LIVE = /*LIVE*/false;
+const LBLOB = {}, LPRE = {}; // live: narration preloaded as blobs, beds and effects as raw bytes, so a dropped connection can't stall the talk
 
 /* ═════════ settings ═════════ */
 const MODES = ["FULL", "HIGHLIGHTS", "OFF"], SPEEDS = [0.75, 1, 1.25, 1.5];
 const S = {
   voice: Math.max(0, VOICES.map(x => x.k).indexOf(store.get("pp-voice"))),
-  mode: Math.max(0, MODES.indexOf(store.get("pp-mode"))), speed: 1, captions: false, playing: false,
+  mode: LIVE ? 0 : Math.max(0, MODES.indexOf(store.get("pp-mode"))), speed: 1, captions: false, playing: false,
   calm: store.get("pp-motion") === "calm"
 };
 const vk = () => VOICES[S.voice].k;
@@ -56,7 +59,8 @@ function updateVoice(dt){
 /* ═════════ narration ═════════ */
 const aud = new Audio(); aud.preload = "auto";
 let queue = [], playing = null, doneLines = 0, autoT = 0, narrT = 0, started = false;
-const src = id => MACH[id] ? "audio/wormhole/" + id.slice(2) + ".mp3" : "audio/" + vk() + "/" + id + ".mp3";
+const srcRaw = id => MACH[id] ? "audio/wormhole/" + id.slice(2) + ".mp3" : id.startsWith("rx-") ? "audio/remix/" + id.slice(3) + ".mp3" : "audio/" + vk() + "/" + id + ".mp3";
+const src = id => LBLOB[srcRaw(id)] || srcRaw(id);
 function stopAudio(){ queue = []; playing = null; aud.pause(); clearTimeout(autoT); clearTimeout(narrT); cap(null); }
 // lag: on long moves the line starts as the camera arrives, not as it leaves
 function narrate(b, lag){
@@ -71,14 +75,14 @@ function nextLine(){
   playing = queue.shift(); VX.lastT = -1;
   aud.src = src(playing); aud.playbackRate = S.speed; aud.defaultPlaybackRate = S.speed;
   const pr = aud.play(); if (pr && pr.catch) pr.catch(() => {});
-  cap(playing); paintLyrics();
+  cap(playing); paintLyrics(); if (LIVE) liveSend();
   if (BEATS[cur].head.type === "quote") quoteSync();
   if (SCN[ZONE[BEATS[cur].id]] && SCN[ZONE[BEATS[cur].id]].line) SCN[ZONE[BEATS[cur].id]].line(playing);
   const nb = BEATS[cur + 1]; if (nb && nb.lines[0]){ const a = new Audio(); a.preload = "auto"; a.src = src(nb.lines[0]); }
 }
 aud.addEventListener("ended", () => { doneLines++; nextLine(); });
 aud.addEventListener("error", () => { doneLines++; nextLine(); });
-function scheduleAuto(ms){ clearTimeout(autoT); if (S.playing && cur < BEATS.length - 1) autoT = setTimeout(next, ms / S.speed); else if (S.playing && cur === BEATS.length - 1) setPlaying(false); }
+function scheduleAuto(ms){ clearTimeout(autoT); if (LIVE && BEATS[cur].hold){ liveHold(); return; } if (S.playing && cur < BEATS.length - 1) autoT = setTimeout(next, ms / S.speed); else if (S.playing && cur === BEATS.length - 1) setPlaying(false); }
 const envOf = id => ENV && (ENV[vk()][id] || ENV.any[id]);
 const secOf = id => { const e = envOf(id); return e ? e.sec : 6; };
 function beatProgress(){

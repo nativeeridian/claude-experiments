@@ -101,6 +101,7 @@ function applyState(id, d){
     if (!s.panels){ [W.pL, W.pR, W.burst].forEach(g => tw(g, {on: 0}, 0.7, {ease: "power2.in"})); tw(TG, {pl: 0, pr: 0}, 0.3); }
     if (s.lshow) linerPose();
     showPieces(LN, s.lshow || [], s.lat || {}, d);
+    if (LIVE && s.close) closePose(s.close, d);
   }
 }
 // what each beat does once the camera is on its way
@@ -131,7 +132,7 @@ function intro(id, d0){
     G.to(W.burst, {on: 1, duration: 0.7, delay: d0 + t1 + 0.45, ease: "back.out(2.4)"});
     G.to(TG, {pr: 1, duration: 0.5, delay: d0 + t1 + 0.8, ease: "back.out(2)"});
   }
-  if (ST[id].rib === "end"){
+  if (ST[id].rib === "end" && !ST[id].ribStay){
     W.rib.forEach((g, i) => { const p = ribPose(i, "end"); G.killTweensOf(g); Object.assign(g, p, {on: 1}); g.dx = -110 - i * 8; G.to(g, {dx: 0, duration: 1.8, delay: d0 + 0.5 + i * 0.1, ease: "power3.out"}); G.to(g, {x: "+=12", duration: 40, delay: d0 + 2.3, ease: "none"}); });
     at(0.5, () => sfx("whoosh2", 0.8));
   }

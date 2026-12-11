@@ -18,6 +18,7 @@ const PAR = {"auntie-chan": 0.75, bancolombia: 0.893, "crew-backdrop": 1.233, "c
 function photo(o){
   const pw = o.pw || 480; o.pw = pw; o.h = o.w * (pw * 0.936 / PAR[o.src] + 46 + pw * 0.032) / pw;
   const im = '<img src="photos/' + o.src + '.jpg" alt="' + o.alt.replace(/"/g, "&quot;") + '" decoding="async">';
+  if (LIVE) return sheet(Object.assign({cls: "photo real", real: true, html: '<div class="pin"></div><div class="pic"><img src="photos/' + o.src + '.jpg" alt="" decoding="async"><img class="col" src="photos/real/' + o.src + '.jpg" alt="' + o.alt.replace(/"/g, "&quot;") + '" decoding="async"></div>' + (o.cap ? '<p><span>11 11 ’26</span>' + o.cap + '</p>' : '') + '<span class="stamp">FROM THE ROOM</span>'}, o));
   return sheet(Object.assign({cls: "photo", html: '<div class="tape"></div>' + im + (o.cap ? '<p><span>11 11 ’26</span>' + o.cap + '</p>' : '')}, o));
 }
 function adj3(m){ return [m[4] * m[8] - m[5] * m[7], m[2] * m[7] - m[1] * m[8], m[1] * m[5] - m[2] * m[4], m[5] * m[6] - m[3] * m[8], m[0] * m[8] - m[2] * m[6], m[2] * m[3] - m[0] * m[5], m[3] * m[7] - m[4] * m[6], m[1] * m[6] - m[0] * m[7], m[0] * m[4] - m[1] * m[3]]; }
@@ -31,7 +32,8 @@ function sheetsUpdate(){
   const live = [];
   for (const s of SH){
     const on = s.zone === R.zone || s.zone === "ALL" ? s.on : 0;
-    if (on < 0.004 || s.a === 0){ if (s.vis){ s.e.style.display = "none"; s.vis = false; } continue; }
+    if (on < 0.004 || s.a === 0){ if (s.vis){ s.e.style.display = "none"; s.vis = false; } if (s.devd){ s.devd = false; s.e.classList.remove("dev"); } continue; }
+    if (s.real && on > 0.92 && !s.devd){ s.devd = true; s.e.classList.add("dev"); }
     const k = 1 - clamp(on, 0, 1.2);
     const yaw = s.yaw + k * s.inYaw, pitch = s.pitch, roll = s.roll + k * s.inRoll;
     const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch), cr = Math.cos(roll), sr = Math.sin(roll);
